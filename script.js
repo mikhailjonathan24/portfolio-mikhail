@@ -216,7 +216,7 @@ window.addEventListener('scroll', () => {
  * and mark the corresponding nav link as active.
  */
 function highlightNavLink() {
-  const sections = ['about', 'education', 'organization', 'projects', 'skills', 'contact'];
+  const sections = ['about', 'education', 'organization', 'projects', 'certifications', 'skills', 'contact'];
   let current    = '';
 
   sections.forEach(id => {
@@ -267,6 +267,7 @@ const projectModal   = document.getElementById('projectModal');
 const modalClose     = document.getElementById('modalClose');
 const modalGallery   = document.getElementById('modalGallery');
 const modalTitle     = document.getElementById('modalTitle');
+const modalSubtitle  = document.getElementById('modalSubtitle');
 const modalLinkWrap  = document.getElementById('modalLinkWrap');
 const modalLink      = document.getElementById('modalLink');
 const modalLinkText  = document.getElementById('modalLinkText');
@@ -378,41 +379,62 @@ const projectData = {
   }
 };
 
-/** Populate the modal gallery for the given project id */
-function loadModalContent(projectId) {
-  const data = projectData[projectId];
-  if (!data) return;
+/** Populate the modal gallery with either project or certification media */
+function populatePreviewModal({ title, subtitle, images = [], document: docPath, url, linkLabel }) {
+  modalTitle.textContent = title;
+  if (modalSubtitle) {
+    modalSubtitle.textContent = subtitle || 'Scroll through the project screenshots and documentation below.';
+  }
 
-  modalTitle.textContent = data.title;
-  const imageMarkup = data.images
+  const imageMarkup = images
     .map(img =>
       `<img src="${img.src}" alt="${img.alt}"
         class="w-full rounded-xl border border-slate-200 dark:border-slate-600 shadow object-contain bg-slate-50 dark:bg-slate-700/30" />`
     ).join('');
-  const documentMarkup = data.document
-    ? `<iframe src="${data.document}#toolbar=1&navpanes=0&view=FitH" title="${data.title}" class="h-[70vh] min-h-[24rem] w-full rounded-xl border border-slate-200 bg-white dark:border-slate-600" loading="lazy"></iframe>`
+  const documentMarkup = docPath
+    ? `<iframe src="${docPath}#toolbar=1&navpanes=0&view=FitH" title="${title}" class="h-[70vh] min-h-[24rem] w-full rounded-xl border border-slate-200 bg-white dark:border-slate-600" loading="lazy"></iframe>`
     : '';
   modalGallery.innerHTML = `${imageMarkup}${documentMarkup}`;
 
-  // Show or hide the live link button
-  const link = data.url || data.document;
+  const link = url || docPath;
   if (link) {
     modalLink.href = link;
-    modalLinkText.textContent = data.linkLabel || 'Open Live Dashboard';
+    modalLinkText.textContent = linkLabel || 'Open Live Dashboard';
     modalLinkWrap.classList.remove('hidden');
   } else {
     modalLinkWrap.classList.add('hidden');
   }
 }
 
-/** Open the modal with a smooth entrance animation */
-function openModal(projectId) {
-  loadModalContent(projectId);
+/** Populate the modal gallery for the given project id */
+function loadModalContent(projectId) {
+  const data = projectData[projectId];
+  if (!data) return;
+
+  populatePreviewModal({
+    title: data.title,
+    subtitle: 'Scroll through the project screenshots and documentation below.',
+    images: data.images,
+    document: data.document,
+    url: data.url,
+    linkLabel: data.linkLabel
+  });
+}
+
+/** Open the preview modal with a smooth entrance animation */
+function showPreviewModal() {
   projectModal.classList.add('active');
   projectModal.setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden'; // prevent background scroll
   // Return focus to close button for accessibility
   modalClose.focus();
+}
+
+/** Open the modal for a project card */
+function openModal(projectId) {
+  if (!projectData[projectId]) return;
+  loadModalContent(projectId);
+  showPreviewModal();
 }
 
 /** Close the modal */
@@ -451,6 +473,311 @@ document.addEventListener('keydown', e => {
 
 
 /* ─────────────────────────────────────────────────────────────
-   6. SOCIAL LINKS — no JS needed; links are plain <a> elements
+   6. CERTIFICATIONS — SHOW ALL & MODAL PREVIEW
+────────────────────────────────────────────────────────────── */
+const certificationsData = [
+  {
+    id: 'karirnex-dv',
+    title: 'Exclusive Bootcamp Data Visualization: Power BI, Tableau, and Google Looker Studio',
+    issuer: 'KarirNex',
+    date: 'Oct 2026',
+    highlight: 'Expert · 12 JP',
+    credentialId: '307/B-1/39PTG1/KRX/XI/2026',
+    description: 'Completed a 12-hour intensive bootcamp with a mini project and achieved the Expert predicate across Power BI, Tableau, and Google Looker Studio.',
+    file: 'Certifications/Karirnex/Mikhail_Jonathan_Maxdrian_Paendong-exclusive-bootcamp-data-visualization-power-bi-tableu-and-google-looker-studio.pdf',
+    fileType: 'pdf',
+    featured: true
+  },
+  {
+    id: 'hacktiv8-ai-agent',
+    title: 'Data - AI Agent for Data Analysis',
+    issuer: 'Hacktiv8 x IBM SkillsBuild',
+    date: 'Oct 2026',
+    highlight: '9 Hours · Final Project',
+    credentialId: '14235/H8/CSR/ISUE/V/2026',
+    description: 'Completed the 9-hour IBM SkillsBuild University Education program hosted by Hacktiv8 Indonesia and delivered a final project on AI-assisted data analysis.',
+    file: 'Certifications/Hacktiv8 x IBM SkillsBuild/Data - AI Agent for Data Analysis_Mikhail Jonathan Maxdrian Paendong.pdf',
+    fileType: 'pdf',
+    featured: true
+  },
+  {
+    id: 'oracle-sql',
+    title: 'Database Programming with SQL',
+    issuer: 'Oracle Academy',
+    date: 'Jul 2026',
+    highlight: 'Award of Completion',
+    description: 'Completed all Oracle Academy coursework covering relational querying, joins, aggregations, subqueries, and SQL database programming.',
+    file: 'Certifications/Oracle Academy/MIKHAIL JONATHAN MAXDRIAN PAENDONG_DATABASE PROGRAMING SQL.pdf',
+    fileType: 'pdf',
+    featured: true
+  },
+  {
+    id: 'oracle-design',
+    title: 'Database Design',
+    issuer: 'Oracle Academy',
+    date: 'Jul 2026',
+    highlight: 'Award of Completion',
+    description: 'Completed Oracle Academy coursework in entity-relationship modeling, normalization, schema architecture, and relational database design.',
+    file: 'Certifications/Oracle Academy/MIKHAIL JONATHAN MAXDRIAN PAENDONG_DATABASE DESIGN ENGLISH.pdf',
+    fileType: 'pdf',
+    featured: true
+  },
+  {
+    id: 'dqlab-sql-python',
+    title: 'Study Case Bootcamp Data Analyst with SQL & Python',
+    issuer: 'DQLab',
+    date: 'Nov 2026',
+    credentialId: '#DQLABMB14SPDFVWOO',
+    description: 'Applied SQL querying and Python data manipulation in hands-on analytical case studies as part of the DQLab Study Case Bootcamp.',
+    file: 'Certifications/DQLab/Study Case Bootcamp Data Analyst with SQL & Python_Mikhail Jonathan Maxdrian Paendong.pdf',
+    fileType: 'pdf',
+    featured: true
+  },
+  {
+    id: 'ibm-getting-started',
+    title: 'Getting Started with Data',
+    issuer: 'IBM SkillsBuild',
+    date: 'Oct 2026',
+    highlight: 'Credly Verified',
+    description: 'Earned the Credly-verified IBM SkillsBuild credential covering core data concepts, lifecycle workflows, and foundational analytical thinking.',
+    file: 'Certifications/Hacktiv8 x IBM SkillsBuild/IBMDesign20261020-21-mtdg7w.pdf',
+    fileType: 'pdf',
+    verifyUrl: 'https://www.credly.com/badges/91e3b9ee-2d26-46c0-bc7e-feecddd2aeec',
+    featured: true
+  },
+  {
+    id: 'dqlab-excel',
+    title: 'Study Case Bootcamp Data Analyst with Excel',
+    issuer: 'DQLab',
+    date: 'Nov 2026',
+    credentialId: '#DQLABMB14EXCPCDIBM',
+    description: 'Solved practical business analysis cases using Microsoft Excel formulas, pivot tables, data cleaning, and summary reporting.',
+    file: 'Certifications/DQLab/Study Case Bootcamp Data Analyst with Excel_Mikhail Jonathan Maxdrian Paendong.pdf',
+    fileType: 'pdf',
+    featured: true
+  },
+  {
+    id: 'myskill-looker',
+    title: 'Data Visualization with Looker Data Studio',
+    issuer: 'MySkill',
+    date: 'Nov 2026',
+    credentialId: '352830/DTA/LM/11/2026',
+    description: 'Completed the MySkill × Lion Parcel short class focused on building interactive, stakeholder-ready reports in Google Looker Studio.',
+    file: 'Certifications/MySkill/Data Visualization with Looker Data Studio - Mikhail Jonathan Maxdrian Paendong.pdf',
+    fileType: 'pdf',
+    featured: true
+  },
+  {
+    id: 'dqlab-ml-ai',
+    title: 'Study Case Bootcamp Machine Learning & AI for Beginner',
+    issuer: 'DQLab',
+    date: 'Nov 2026',
+    credentialId: '#DQLABMB14MAIWLSUFA',
+    description: 'Explored introductory machine learning concepts and applied AI workflows through guided DQLab study cases.',
+    file: 'Certifications/DQLab/Study Case Bootcamp Machine learning & AI for Beginner_Mikhail Jonathan Maxdrian Paendong.pdf',
+    fileType: 'pdf'
+  },
+  {
+    id: 'dqlab-intro',
+    title: 'Mini Bootcamp: Introduction to Data Analytics Batch 14',
+    issuer: 'DQLab',
+    date: '2026',
+    credentialId: '#DQLABMBINTLC14TFQHWV',
+    description: 'Participated in DQLab Batch 14 mini bootcamp covering foundational analytics frameworks, metrics, and data-driven storytelling.',
+    file: 'Certifications/DQLab/Introduction to Data Analytics_Mikhail Jonathan Maxdrian Paendong.pdf',
+    fileType: 'pdf'
+  },
+  {
+    id: 'myskill-excel',
+    title: 'Data Visualization with Microsoft Excel',
+    issuer: 'MySkill',
+    date: 'Nov 2026',
+    credentialId: '354423/EXL/LM/11/2026',
+    description: 'Completed the MySkill short class on designing clear business charts, visual hierarchies, and structured dashboards in Microsoft Excel.',
+    file: 'Certifications/MySkill/Data Visualization with Microsoft Excel - Mikhail Jonathan Maxdrian Paendong.pdf',
+    fileType: 'pdf'
+  },
+  {
+    id: 'myskill-ds',
+    title: 'Data Science Introduction',
+    issuer: 'MySkill',
+    date: 'Oct 2026',
+    credentialId: '350889/DTA/LM/10/2026',
+    description: 'Covered foundational data science workflows, exploratory data analysis, and problem framing in MySkill Short Class.',
+    file: 'Certifications/MySkill/Data Science Introduction - Mikhail Jonathan Maxdrian Paendong.pdf',
+    fileType: 'pdf'
+  },
+  {
+    id: 'revou-da',
+    title: 'Mini Course: Intro to Data Analytics',
+    issuer: 'RevoU',
+    date: 'Oct 2026',
+    credentialId: 'DAMC-121026-01-1-00241',
+    description: 'Completed a 1-week certified online course by RevoU covering end-to-end data analytics processes and business problem solving.',
+    file: 'Certifications/RevoU/DAMC_672023242@student.uksw.edu_DAMC-121026-01-1-00241.pdf',
+    fileType: 'pdf'
+  },
+  {
+    id: 'ibm-granite',
+    title: 'Classifying Data Using IBM Granite',
+    issuer: 'IBM SkillsBuild',
+    date: 'Oct 2026',
+    credentialId: 'ALM-COURSE_4058910',
+    description: 'Learned automated data classification techniques and prompt-driven categorization workflows using IBM Granite models.',
+    file: 'Certifications/Hacktiv8 x IBM SkillsBuild/Completion Certificate _ SkillsBuild_Classifying Data Using IBM Granite.pdf',
+    fileType: 'pdf'
+  },
+  {
+    id: 'ibm-ai-agents',
+    title: 'Unleashing the Power of AI Agents',
+    issuer: 'IBM SkillsBuild',
+    date: 'Oct 2026',
+    credentialId: 'ALM-COURSE_3825456',
+    description: 'Studied AI agent architectures, tool-use patterns, and practical task automation workflows in IBM SkillsBuild.',
+    file: 'Certifications/Hacktiv8 x IBM SkillsBuild/Completion Certificate _ SkillsBuild_Unleashing the Power of AI Agents.pdf',
+    fileType: 'pdf',
+    verifyUrl: 'https://skills.yourlearning.ibm.com/certificate/ALM-COURSE_3825456'
+  },
+  {
+    id: 'bisa-ds',
+    title: 'Data Science',
+    issuer: 'BISA AI Academy',
+    date: 'Oct 2026',
+    credentialId: '2026/250/74903',
+    description: 'Completed asynchronous training in Data Science fundamentals, covering analytical workflows and introductory modeling concepts.',
+    file: 'Certifications/BISA AI Academy/Data Science_Mikhail Jonathan Maxdrian Paendong.png',
+    fileType: 'image'
+  },
+  {
+    id: 'bisa-excel',
+    title: 'Basic Excel',
+    issuer: 'BISA AI Academy',
+    date: 'Oct 2026',
+    credentialId: '2026/294/74903',
+    description: 'Completed asynchronous training in essential spreadsheet functions, formatting, and tabular data organization using Excel.',
+    file: 'Certifications/BISA AI Academy/Basic Excel_Mikhail Jonathan Maxdrian Paendong.png',
+    fileType: 'image'
+  },
+  {
+    id: 'bisa-python',
+    title: 'Dasar - Dasar Python',
+    issuer: 'BISA AI Academy',
+    date: 'Oct 2026',
+    credentialId: '2026/249/74903',
+    description: 'Completed asynchronous training in Python programming fundamentals, covering syntax, data structures, and control flow.',
+    file: 'Certifications/BISA AI Academy/Dasar - Dasar Python_Mikhail Jonathan Maxdrian Paendong.png',
+    fileType: 'image'
+  }
+];
+
+const certificationsGrid = document.getElementById('certificationsGrid');
+const certToggleWrap     = document.getElementById('certToggleWrap');
+const certToggleBtn      = document.getElementById('certToggleBtn');
+const certToggleText     = document.getElementById('certToggleText');
+const certToggleIcon     = document.getElementById('certToggleIcon');
+
+let showAllCerts = false;
+
+function openCertificationModal(cert) {
+  const metaParts = [cert.issuer, cert.date];
+  if (cert.highlight) metaParts.push(cert.highlight);
+  if (cert.credentialId) metaParts.push(`ID: ${cert.credentialId}`);
+
+  populatePreviewModal({
+    title: cert.title,
+    subtitle: metaParts.join(' · '),
+    images: cert.fileType === 'image' ? [{ src: cert.file, alt: cert.title }] : [],
+    document: cert.fileType === 'pdf' ? cert.file : '',
+    url: cert.verifyUrl || cert.file,
+    linkLabel: cert.verifyUrl ? 'Verify Credential' : 'Open Certificate in New Tab'
+  });
+  showPreviewModal();
+}
+
+function createCertificationCard(cert) {
+  const previewMarkup = cert.fileType === 'image'
+    ? `<div class="overflow-hidden rounded-t-2xl">
+         <img src="${cert.file}" alt="${cert.title}"
+           class="w-full h-48 object-cover object-top transition-transform duration-500 group-hover:scale-105 project-thumb" />
+       </div>`
+    : `<div class="overflow-hidden rounded-t-2xl bg-slate-100 dark:bg-slate-700">
+         <iframe src="${cert.file}#toolbar=0&amp;navpanes=0&amp;scrollbar=0&amp;view=FitH" title="${cert.title} preview" loading="lazy"
+           class="h-48 w-full border-0 pointer-events-none" aria-hidden="true"></iframe>
+       </div>`;
+
+  const card = document.createElement('article');
+  card.className = 'project-card cursor-pointer group';
+  card.setAttribute('aria-label', `View ${cert.title} details`);
+  card.setAttribute('role', 'button');
+  card.setAttribute('tabindex', '0');
+
+  card.innerHTML = `
+    ${previewMarkup}
+    <div class="p-5 space-y-3">
+      <div class="flex items-center gap-2 flex-wrap">
+        <span class="tag-badge">${cert.issuer}</span>
+      </div>
+      <h3 class="font-bold text-lg text-slate-800 dark:text-white group-hover:text-[#2f6690] dark:group-hover:text-[#81c3d7] transition-colors">
+        ${cert.title}
+      </h3>
+      <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+        ${cert.description}
+      </p>
+      <button type="button" class="inline-flex items-center gap-1 text-sm font-semibold text-[#2f6690] dark:text-[#81c3d7] hover:underline mt-1">
+        View Details
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+        </svg>
+      </button>
+    </div>
+  `;
+
+  card.addEventListener('click', () => openCertificationModal(cert));
+  card.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      openCertificationModal(cert);
+    }
+  });
+
+  return card;
+}
+
+function renderCertifications() {
+  if (!certificationsGrid) return;
+
+  const visibleList = showAllCerts
+    ? certificationsData
+    : certificationsData.filter(cert => cert.featured);
+
+  certificationsGrid.innerHTML = '';
+  visibleList.forEach(cert => certificationsGrid.appendChild(createCertificationCard(cert)));
+
+  if (certToggleWrap) {
+    const shouldShowToggle = certificationsData.length > 8;
+    certToggleWrap.classList.toggle('hidden', !shouldShowToggle);
+    if (shouldShowToggle && certToggleText && certToggleIcon) {
+      certToggleText.textContent = showAllCerts
+        ? 'Show Featured Only'
+        : `Show All Certifications (${certificationsData.length})`;
+      certToggleIcon.classList.toggle('rotate-180', showAllCerts);
+    }
+  }
+}
+
+if (certificationsGrid) {
+  if (certToggleBtn) {
+    certToggleBtn.addEventListener('click', () => {
+      showAllCerts = !showAllCerts;
+      renderCertifications();
+    });
+  }
+
+  renderCertifications();
+}
+
+
+/* ─────────────────────────────────────────────────────────────
+   7. SOCIAL LINKS — no JS needed; links are plain <a> elements
 ────────────────────────────────────────────────────────────── */
 // Social media cards use plain anchor tags — no additional JS required.

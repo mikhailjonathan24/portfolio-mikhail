@@ -662,6 +662,66 @@ body {
   border-radius: 999px;
 }
 
+.skills-group-title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-dark);
+}
+.dark .skills-group-title { color: #CBD5E1; }
+.skills-group-title::before {
+  content: "";
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 999px;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+.skills-group-title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #E2E8F0;
+}
+.dark .skills-group-title::after { background: #334155; }
+
+.skills-meta-label {
+  min-width: 7rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.soft-skill-pill {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #334155;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+.dark .soft-skill-pill {
+  color: #E2E8F0;
+  background: #0F172A;
+  border-color: #334155;
+}
+.soft-skill-pill:hover {
+  border-color: var(--accent-soft);
+  color: var(--accent);
+}
+
 /* ---------- Project Cards ---------- */
 .project-card {
   display: flex;
