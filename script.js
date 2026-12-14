@@ -639,6 +639,16 @@ const certificationsData = [
     verifyUrl: 'https://skills.yourlearning.ibm.com/certificate/ALM-COURSE_3825456'
   },
   {
+    id: 'ibm-earn-share',
+    title: 'Earn it! Accept it! Share it! | IBM SkillsBuild',
+    issuer: 'IBM SkillsBuild',
+    date: 'Oct 2026',
+    credentialId: 'URL-CC7432BB7A8A',
+    description: 'Completed the IBM SkillsBuild credentialing module covering how to earn, accept, and share verified digital badges.',
+    file: 'Certifications/Hacktiv8 x IBM SkillsBuild/Completion Certificate _ SkillsBuild_Getting Started with Data.pdf',
+    fileType: 'pdf'
+  },
+  {
     id: 'bisa-ds',
     title: 'Data Science',
     issuer: 'BISA AI Academy',
