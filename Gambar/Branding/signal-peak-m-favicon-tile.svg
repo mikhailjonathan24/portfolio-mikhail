@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">Mikhail Jonathan favicon</title>
+  <!-- Deep Ocean rounded-square tile so the mark reads clearly on both light and dark browser tabs -->
+  <rect x="0" y="0" width="256" height="256" rx="52" fill="#16425b"/>
+  <g transform="translate(26, 26) scale(0.796875)">
+    <path fill="#FFFFFF" d="M18 206 V54 H60 L117 111 V178 L60 121 V206 Z"/>
+    <path fill="#FFFFFF" d="M238 206 V54 H196 L139 111 V178 L196 121 V206 Z"/>
+    <polygon fill="#81c3d7" points="128,50 150,72 128,94 106,72"/>
+  </g>
+</svg>

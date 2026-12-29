@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 320" width="420" height="320" role="img" aria-labelledby="title">
+  <title id="title">Mikhail Jonathan stacked lockup (Inter webfont — convert text to outlines for print)</title>
+  <g transform="translate(114, 24) scale(0.75)">
+    <path fill="#16425b" d="M20 204 V56 H62 L120 114 V174 L62 116 V204 Z"/>
+    <path fill="#16425b" d="M236 204 V56 H194 L136 114 V174 L194 116 V204 Z"/>
+    <polygon fill="#3a7ca5" points="128,54 152,78 128,102 104,78"/>
+  </g>
+  <text x="210" y="256" text-anchor="middle" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="40" font-weight="700" letter-spacing="-1.2" fill="#16425b">Mikhail Jonathan<tspan fill="#3a7ca5">.</tspan></text>
+  <text x="210" y="286" text-anchor="middle" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" letter-spacing="2.2" fill="#475569">DATA &amp; BI ANALYTICS</text>
+</svg>

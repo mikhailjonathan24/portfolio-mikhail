@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">Mikhail Jonathan logo, small-size favicon cut</title>
+  <!-- Widened spine gap (22u) and diagonal gap (19.8u) so the negative space stays open at 16px and 32px -->
+  <path fill="#FFFFFF" d="M18 206 V54 H60 L117 111 V178 L60 121 V206 Z"/>
+  <path fill="#FFFFFF" d="M238 206 V54 H196 L139 111 V178 L196 121 V206 Z"/>
+  <polygon fill="#81c3d7" points="128,50 150,72 128,94 106,72"/>
+</svg>

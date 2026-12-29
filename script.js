@@ -2,12 +2,12 @@
    MJMP Portfolio — script.js
    Vanilla JavaScript — no frameworks required.
    Covers:
-     1. Dark / Light mode toggle (persisted in localStorage)
-     2. Mobile hamburger menu
-     3. Navbar scroll shadow + active nav link highlight
+     1. Dark / Light mode toggle (persisted in localStorage, desktop + mobile)
+     2. Mobile bottom tab bar + accessible "More" bottom sheet
+     3. Floating pill navbar scroll shadow + sliding active indicator
      4. Scroll-triggered fade-in animations (IntersectionObserver)
      5. Project modal pop-up (open / close / keyboard / overlay click)
-     6. Contact form validation + success notification
+     6. Certifications show all & modal preview
    ============================================================= */
 
 'use strict';
@@ -15,38 +15,58 @@
 /* ─────────────────────────────────────────────────────────────
    1. DARK / LIGHT MODE
 ────────────────────────────────────────────────────────────── */
-const htmlEl        = document.documentElement;
-const themeToggle   = document.getElementById('themeToggle');
-const iconSun       = document.getElementById('iconSun');
-const iconMoon      = document.getElementById('iconMoon');
+const htmlEl             = document.documentElement;
+const themeToggle        = document.getElementById('themeToggle');
+const iconSun            = document.getElementById('iconSun');
+const iconMoon           = document.getElementById('iconMoon');
+const mobileThemeToggle  = document.getElementById('mobileThemeToggle');
+const mobileIconSun      = document.getElementById('mobileIconSun');
+const mobileIconMoon     = document.getElementById('mobileIconMoon');
+const mobileThemeLabel   = document.getElementById('mobileThemeLabel');
 
 /**
  * Apply the given theme ('dark' | 'light') to <html> and
- * swap the toggle icon accordingly.
+ * keep both desktop and mobile toggle controls in sync.
  */
 function applyTheme(theme) {
-  if (theme === 'dark') {
-    htmlEl.classList.add('dark');
-    iconSun.classList.remove('hidden');
-    iconMoon.classList.add('hidden');
-  } else {
-    htmlEl.classList.remove('dark');
-    iconSun.classList.add('hidden');
-    iconMoon.classList.remove('hidden');
+  const isDark = theme === 'dark';
+  htmlEl.classList.toggle('dark', isDark);
+
+  const label = isDark ? 'Switch to light mode' : 'Switch to dark mode';
+  if (iconSun && iconMoon) {
+    iconSun.classList.toggle('hidden', !isDark);
+    iconMoon.classList.toggle('hidden', isDark);
   }
+  if (themeToggle) {
+    themeToggle.setAttribute('aria-label', label);
+    themeToggle.setAttribute('aria-pressed', String(isDark));
+  }
+  if (mobileIconSun && mobileIconMoon) {
+    mobileIconSun.classList.toggle('hidden', !isDark);
+    mobileIconMoon.classList.toggle('hidden', isDark);
+  }
+  if (mobileThemeLabel) {
+    mobileThemeLabel.textContent = isDark ? 'Light' : 'Dark';
+  }
+  if (mobileThemeToggle) {
+    mobileThemeToggle.setAttribute('aria-label', label);
+    mobileThemeToggle.setAttribute('aria-pressed', String(isDark));
+  }
+}
+
+function toggleTheme() {
+  const next = htmlEl.classList.contains('dark') ? 'light' : 'dark';
+  applyTheme(next);
+  localStorage.setItem('theme', next);
 }
 
 // Start in light mode unless the user has explicitly selected a theme.
 const savedTheme = localStorage.getItem('theme');
 applyTheme(savedTheme === 'dark' ? 'dark' : 'light');
 
-// Toggle on button click
-themeToggle.addEventListener('click', () => {
-  const isDark = htmlEl.classList.contains('dark');
-  const next   = isDark ? 'light' : 'dark';
-  applyTheme(next);
-  localStorage.setItem('theme', next);
-});
+// Toggle on button click (top bar & mobile sheet)
+themeToggle?.addEventListener('click', toggleTheme);
+mobileThemeToggle?.addEventListener('click', toggleTheme);
 
 /* ─────────────────────────────────────────────────────────────
    1A. HERO ORBIT — INTERACTIVE ANALYTICS STEPS
@@ -179,61 +199,190 @@ orbitCards.forEach(card => {
 
 
 /* ─────────────────────────────────────────────────────────────
-   2. MOBILE HAMBURGER MENU
+   2. MOBILE BOTTOM TAB BAR & "MORE" SHEET
 ────────────────────────────────────────────────────────────── */
-const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-const mobileMenu    = document.getElementById('mobileMenu');
+const moreNavBtn        = document.getElementById('moreNavBtn');
+const mobileMoreSheet   = document.getElementById('mobileMoreSheet');
+const moreSheetBackdrop = document.getElementById('moreSheetBackdrop');
+const moreSheetClose    = document.getElementById('moreSheetClose');
+const moreSheetLinks    = mobileMoreSheet ? [...mobileMoreSheet.querySelectorAll('.more-sheet-link')] : [];
+const bottomTabLinks    = [...document.querySelectorAll('#mobileBottomNav .bottom-tab[data-section]')];
+const moreSheetSections = new Set(['education', 'organization', 'certifications']);
+const desktopMq         = window.matchMedia('(min-width: 1024px)');
 
-mobileMenuBtn.addEventListener('click', () => {
-  const isOpen = !mobileMenu.classList.contains('hidden');
-  mobileMenu.classList.toggle('hidden', isOpen);
-  mobileMenuBtn.setAttribute('aria-expanded', String(!isOpen));
+function getMoreSheetFocusable() {
+  if (!mobileMoreSheet) return [];
+  return [...mobileMoreSheet.querySelectorAll('a[href], button:not(:disabled)')];
+}
+
+function openMoreSheet() {
+  if (!mobileMoreSheet || !moreNavBtn) return;
+  mobileMoreSheet.classList.add('is-open');
+  mobileMoreSheet.setAttribute('aria-hidden', 'false');
+  moreNavBtn.setAttribute('aria-expanded', 'true');
+  document.body.style.overflow = 'hidden';
+  window.lenisInstance?.stop();
+  moreSheetClose?.focus();
+}
+
+function closeMoreSheet({ restoreFocus = true } = {}) {
+  if (!mobileMoreSheet || !mobileMoreSheet.classList.contains('is-open')) return;
+  mobileMoreSheet.classList.remove('is-open');
+  mobileMoreSheet.setAttribute('aria-hidden', 'true');
+  moreNavBtn?.setAttribute('aria-expanded', 'false');
+
+  const modalEl = document.getElementById('projectModal');
+  if (!modalEl || !modalEl.classList.contains('active')) {
+    document.body.style.overflow = '';
+    window.lenisInstance?.start();
+  }
+  if (restoreFocus) moreNavBtn?.focus();
+}
+
+moreNavBtn?.addEventListener('click', () => {
+  if (mobileMoreSheet?.classList.contains('is-open')) {
+    closeMoreSheet();
+  } else {
+    openMoreSheet();
+  }
 });
 
-// Close mobile menu when a link inside it is clicked
-mobileMenu.querySelectorAll('a').forEach(link => {
-  link.addEventListener('click', () => {
-    mobileMenu.classList.add('hidden');
-    mobileMenuBtn.setAttribute('aria-expanded', 'false');
-  });
+moreSheetClose?.addEventListener('click', () => closeMoreSheet());
+moreSheetBackdrop?.addEventListener('click', () => closeMoreSheet());
+
+moreSheetLinks.forEach(link => {
+  link.addEventListener('click', () => closeMoreSheet({ restoreFocus: false }));
+});
+
+document.addEventListener('keydown', e => {
+  if (!mobileMoreSheet || !mobileMoreSheet.classList.contains('is-open')) return;
+
+  if (e.key === 'Escape') {
+    e.preventDefault();
+    closeMoreSheet();
+    return;
+  }
+
+  if (e.key === 'Tab') {
+    const focusables = getMoreSheetFocusable();
+    if (!focusables.length) return;
+    const first = focusables[0];
+    const last  = focusables[focusables.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  }
+});
+
+desktopMq.addEventListener?.('change', e => {
+  if (e.matches) closeMoreSheet({ restoreFocus: false });
+  updateNavIndicator();
 });
 
 
 /* ─────────────────────────────────────────────────────────────
-   3. NAVBAR — SCROLL SHADOW + ACTIVE LINK HIGHLIGHT
+   3. NAVBAR — SCROLL SHADOW + SLIDING PILL + ACTIVE TAB SYNC
 ────────────────────────────────────────────────────────────── */
-const navbar   = document.getElementById('navbar');
-const navLinks = document.querySelectorAll('.nav-link');
+const navbar       = document.getElementById('navbar');
+const navIndicator = document.getElementById('navIndicator');
+const navLinks     = [...document.querySelectorAll('.nav-link')];
+const navSections  = ['about', 'education', 'organization', 'projects', 'certifications', 'skills', 'contact'];
 
-// Add shadow class when page is scrolled down
-window.addEventListener('scroll', () => {
-  navbar.classList.toggle('scrolled', window.scrollY > 10);
-  highlightNavLink();
-}, { passive: true });
+function updateNavIndicator() {
+  if (!navIndicator || !desktopMq.matches) {
+    if (navIndicator) navIndicator.style.opacity = '0';
+    return;
+  }
 
-/**
- * Determine which section is currently most visible in the viewport
- * and mark the corresponding nav link as active.
- */
-function highlightNavLink() {
-  const sections = ['about', 'education', 'organization', 'projects', 'certifications', 'skills', 'contact'];
-  let current    = '';
+  const activeLink = navLinks.find(link => link.classList.contains('active'));
+  if (!activeLink) {
+    navIndicator.style.opacity = '0';
+    return;
+  }
 
-  sections.forEach(id => {
+  navIndicator.style.width = `${activeLink.offsetWidth}px`;
+  navIndicator.style.transform = `translateX(${activeLink.offsetLeft}px)`;
+  navIndicator.style.opacity = '1';
+}
+
+function getCurrentSectionId() {
+  const scrollBottom = window.scrollY + window.innerHeight;
+  const docHeight    = document.documentElement.scrollHeight;
+  if (window.scrollY > 80 && scrollBottom >= docHeight - 24) {
+    return 'contact';
+  }
+
+  let current = '';
+  navSections.forEach(id => {
     const section = document.getElementById(id);
     if (!section) return;
     const rect = section.getBoundingClientRect();
-    // Section is "in view" when its top is within the upper 60% of the viewport
     if (rect.top <= window.innerHeight * 0.45 && rect.bottom >= 0) {
       current = id;
     }
   });
+  return current;
+}
+
+function highlightNavLink() {
+  const current = getCurrentSectionId();
 
   navLinks.forEach(link => {
-    const href = link.getAttribute('href').replace('#', '');
-    link.classList.toggle('active', href === current);
+    const isActive = link.dataset.section === current;
+    link.classList.toggle('active', isActive);
+    if (isActive) {
+      link.setAttribute('aria-current', 'location');
+    } else {
+      link.removeAttribute('aria-current');
+    }
   });
+
+  bottomTabLinks.forEach(tab => {
+    const isActive = tab.dataset.section === current;
+    tab.classList.toggle('is-active', isActive);
+    if (isActive) {
+      tab.setAttribute('aria-current', 'location');
+    } else {
+      tab.removeAttribute('aria-current');
+    }
+  });
+
+  if (moreNavBtn) {
+    const inMore = moreSheetSections.has(current);
+    moreNavBtn.classList.toggle('is-active', inMore);
+    if (inMore) {
+      moreNavBtn.setAttribute('aria-current', 'true');
+    } else {
+      moreNavBtn.removeAttribute('aria-current');
+    }
+  }
+
+  moreSheetLinks.forEach(link => {
+    const sectionId = link.dataset.section;
+    const isActive = sectionId === 'hero' ? current === '' : sectionId === current;
+    link.classList.toggle('is-active', isActive);
+    if (isActive) {
+      link.setAttribute('aria-current', 'location');
+    } else {
+      link.removeAttribute('aria-current');
+    }
+  });
+
+  updateNavIndicator();
 }
+
+window.addEventListener('scroll', () => {
+  navbar?.classList.toggle('scrolled', window.scrollY > 10);
+  highlightNavLink();
+}, { passive: true });
+
+window.addEventListener('resize', updateNavIndicator, { passive: true });
+document.fonts?.ready?.then(updateNavIndicator);
+highlightNavLink();
 
 
 /* ─────────────────────────────────────────────────────────────
@@ -426,6 +575,7 @@ function showPreviewModal() {
   projectModal.classList.add('active');
   projectModal.setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden'; // prevent background scroll
+  window.lenisInstance?.stop();
   // Return focus to close button for accessibility
   modalClose.focus();
 }
@@ -441,7 +591,11 @@ function openModal(projectId) {
 function closeModal() {
   projectModal.classList.remove('active');
   projectModal.setAttribute('aria-hidden', 'true');
-  document.body.style.overflow = '';
+  const sheetEl = document.getElementById('mobileMoreSheet');
+  if (!sheetEl || !sheetEl.classList.contains('is-open')) {
+    document.body.style.overflow = '';
+    window.lenisInstance?.start();
+  }
 }
 
 // Open on project card click
@@ -708,7 +862,7 @@ function createCertificationCard(cert) {
   const previewMarkup = cert.fileType === 'image'
     ? `<div class="overflow-hidden rounded-t-2xl">
          <img src="${cert.file}" alt="${cert.title}"
-           class="w-full h-48 object-cover object-top transition-transform duration-500 group-hover:scale-105 project-thumb" />
+           class="w-full h-48 object-cover object-top project-thumb" />
        </div>`
     : `<div class="overflow-hidden rounded-t-2xl bg-slate-100 dark:bg-slate-700">
          <iframe src="${cert.file}#toolbar=0&amp;navpanes=0&amp;scrollbar=0&amp;view=FitH" title="${cert.title} preview" loading="lazy"
@@ -773,6 +927,13 @@ function renderCertifications() {
       certToggleIcon.classList.toggle('rotate-180', showAllCerts);
     }
   }
+
+  if (typeof window.bindMotionCertCards === 'function') {
+    window.bindMotionCertCards();
+  }
+  if (typeof window.bindSpotlightCards === 'function') {
+    window.bindSpotlightCards();
+  }
 }
 
 if (certificationsGrid) {
@@ -780,6 +941,12 @@ if (certificationsGrid) {
     certToggleBtn.addEventListener('click', () => {
       showAllCerts = !showAllCerts;
       renderCertifications();
+      if (window.lenisInstance) {
+        window.lenisInstance.resize();
+      }
+      if (window.ScrollTrigger) {
+        window.ScrollTrigger.refresh();
+      }
     });
   }
 
@@ -788,6 +955,318 @@ if (certificationsGrid) {
 
 
 /* ─────────────────────────────────────────────────────────────
-   7. SOCIAL LINKS — no JS needed; links are plain <a> elements
+   7. GSAP + SCROLLTRIGGER — WORD-BY-WORD HEADING REVEAL
+────────────────────────────────────────────────────────────── */
+function splitHeadingIntoWords(el) {
+  if (el.dataset.splitDone === '1') {
+    return [...el.querySelectorAll('.word-inner')];
+  }
+  const words = [];
+
+  function walk(node) {
+    if (node.nodeType === Node.TEXT_NODE) {
+      const parts = node.nodeValue.split(/(\s+)/);
+      const frag = document.createDocumentFragment();
+      parts.forEach(part => {
+        if (!part) return;
+        if (/^\s+$/.test(part)) {
+          frag.appendChild(document.createTextNode(part));
+        } else {
+          const mask = document.createElement('span');
+          mask.className = 'word-mask';
+          const inner = document.createElement('span');
+          inner.className = 'word-inner';
+          inner.textContent = part;
+          mask.appendChild(inner);
+          frag.appendChild(mask);
+          words.push(inner);
+        }
+      });
+      node.parentNode.replaceChild(frag, node);
+    } else if (node.nodeType === Node.ELEMENT_NODE && node.tagName !== 'BR') {
+      [...node.childNodes].forEach(walk);
+    }
+  }
+
+  [...el.childNodes].forEach(walk);
+  el.dataset.splitDone = '1';
+  return words;
+}
+
+function initHeadingWordReveals() {
+  if (!window.gsap || !window.ScrollTrigger) return;
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const mm = gsap.matchMedia();
+  mm.add('(prefers-reduced-motion: no-preference)', () => {
+    const heroTitle = document.querySelector('.hero-title');
+    if (heroTitle) {
+      const heroWords = splitHeadingIntoWords(heroTitle);
+      gsap.from(heroWords, {
+        yPercent: 115,
+        opacity: 0,
+        duration: 0.72,
+        ease: 'power3.out',
+        stagger: 0.065,
+        delay: 0.1,
+        clearProps: 'transform,opacity'
+      });
+    }
+
+    document.querySelectorAll('.section-title').forEach(heading => {
+      const words = splitHeadingIntoWords(heading);
+      if (!words.length) return;
+
+      const wrapper = heading.closest('div');
+      const label = wrapper ? wrapper.querySelector('.section-label') : null;
+      const subtitle = wrapper ? wrapper.querySelector('p') : null;
+
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: heading,
+          start: 'top 86%',
+          once: true
+        }
+      });
+
+      if (label) {
+        tl.from(label, {
+          y: 12,
+          opacity: 0,
+          duration: 0.42,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity'
+        }, 0);
+      }
+
+      tl.from(words, {
+        yPercent: 115,
+        opacity: 0,
+        duration: 0.65,
+        ease: 'power3.out',
+        stagger: 0.07,
+        clearProps: 'transform,opacity'
+      }, label ? 0.08 : 0);
+
+      if (subtitle) {
+        tl.from(subtitle, {
+          y: 14,
+          opacity: 0,
+          duration: 0.48,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity'
+        }, 0.22);
+      }
+    });
+
+    document.fonts?.ready?.then(() => ScrollTrigger.refresh());
+  });
+}
+
+initHeadingWordReveals();
+
+
+/* ─────────────────────────────────────────────────────────────
+   8. MOTION — CARD ENTRANCE & SPRING HOVER / PRESS GESTURES
+────────────────────────────────────────────────────────────── */
+function initMotionCards() {
+  const M = window.Motion;
+  if (!M || typeof M.animate !== 'function' || typeof M.inView !== 'function') return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const { animate, inView, hover, press } = M;
+  const springCfg = { type: 'spring', stiffness: 420, damping: 28, mass: 0.9 };
+  const enterEase = [0.22, 1, 0.36, 1];
+
+  document.documentElement.classList.add('motion-ready');
+
+  function bindInteractiveCard(card, { liftY = -6, hoverScale = 1.015, pressScale = 0.98, childSelector, childScale = 1.06 } = {}) {
+    if (card.dataset.motionBound === '1') return;
+    card.dataset.motionBound = '1';
+
+    const child = childSelector ? card.querySelector(childSelector) : null;
+    let isHovered = false;
+
+    if (typeof hover === 'function') {
+      hover(card, () => {
+        isHovered = true;
+        animate(card, { y: liftY, scale: hoverScale }, springCfg);
+        if (child) animate(child, { scale: childScale }, springCfg);
+        return () => {
+          isHovered = false;
+          animate(card, { y: 0, scale: 1 }, springCfg);
+          if (child) animate(child, { scale: 1 }, springCfg);
+        };
+      });
+    }
+
+    if (typeof press === 'function') {
+      press(card, () => {
+        animate(card, { scale: pressScale }, { type: 'spring', stiffness: 520, damping: 30 });
+        return () => {
+          animate(card, { scale: isHovered ? hoverScale : 1 }, springCfg);
+        };
+      });
+    }
+  }
+
+  function revealCard(card, delaySec, fromScale = 0.985) {
+    if (card.dataset.motionRevealed === '1') return;
+    card.style.opacity = '0';
+    card.style.transform = `translateY(22px) scale(${fromScale})`;
+
+    inView(card, () => {
+      if (card.dataset.motionRevealed === '1') return;
+      card.dataset.motionRevealed = '1';
+      animate(
+        card,
+        { opacity: [0, 1], y: [22, 0], scale: [fromScale, 1] },
+        { duration: 0.48, delay: delaySec, ease: enterEase }
+      );
+    }, { amount: 'some', margin: '0px 0px -20px 0px' });
+  }
+
+  // Project cards
+  document.querySelectorAll('.projects-grid .project-card').forEach((card, i) => {
+    revealCard(card, (i % 4) * 0.055);
+    bindInteractiveCard(card, { liftY: -6, hoverScale: 1.012, pressScale: 0.985, childSelector: '.project-thumb', childScale: 1.05 });
+  });
+
+  // Certification cards (re-called after Show All / Show Featured toggle)
+  window.bindMotionCertCards = () => {
+    document.querySelectorAll('#certificationsGrid .project-card').forEach((card, i) => {
+      if (card.dataset.motionBound !== '1') {
+        revealCard(card, (i % 4) * 0.045);
+        bindInteractiveCard(card, { liftY: -6, hoverScale: 1.012, pressScale: 0.985, childSelector: '.project-thumb', childScale: 1.05 });
+      }
+    });
+  };
+  window.bindMotionCertCards();
+
+  // Skill cards
+  document.querySelectorAll('.skills-group .skill-card').forEach((card, i) => {
+    revealCard(card, (i % 6) * 0.045, 0.95);
+    bindInteractiveCard(card, { liftY: -5, hoverScale: 1.025, pressScale: 0.965, childSelector: '.skill-logo', childScale: 1.12 });
+  });
+
+  // Social cards
+  document.querySelectorAll('.social-card').forEach((card, i) => {
+    revealCard(card, (i % 5) * 0.055, 0.96);
+    bindInteractiveCard(card, { liftY: -6, hoverScale: 1.025, pressScale: 0.96, childSelector: '.social-icon-wrap', childScale: 1.08 });
+  });
+}
+
+initMotionCards();
+
+
+/* ─────────────────────────────────────────────────────────────
+   9. LENIS — SMOOTH SCROLL (SYNCED WITH GSAP & ANCHOR LINKS)
+────────────────────────────────────────────────────────────── */
+function initLenis() {
+  if (typeof window.Lenis !== 'function') return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const lenis = new window.Lenis({
+    lerp: 0.1,
+    smoothWheel: true,
+    syncTouch: false
+  });
+  window.lenisInstance = lenis;
+
+  if (window.gsap && window.ScrollTrigger) {
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(time => {
+      lenis.raf(time * 1000);
+    });
+    gsap.ticker.lagSmoothing(0);
+  } else {
+    function raf(time) {
+      lenis.raf(time);
+      requestAnimationFrame(raf);
+    }
+    requestAnimationFrame(raf);
+  }
+
+  // Route in-page anchor navigation through Lenis with pill clearance offset
+  document.addEventListener('click', e => {
+    const link = e.target.closest('a[href^="#"]');
+    if (!link) return;
+    const href = link.getAttribute('href');
+    if (!href || href === '#') return;
+    const target = document.querySelector(href);
+    if (!target) return;
+
+    e.preventDefault();
+    lenis.start();
+    // Respect section[id] scroll-margin-top directly so offset is not double-applied
+    lenis.scrollTo(target, { offset: 0 });
+    history.replaceState(null, '', href);
+  });
+
+  document.fonts?.ready?.then(() => lenis.resize());
+}
+
+initLenis();
+
+
+/* ─────────────────────────────────────────────────────────────
+   10. SPOTLIGHT CARD — CURSOR-FOLLOWING SHEEN & BORDER
+────────────────────────────────────────────────────────────── */
+function initSpotlightCards() {
+  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  function attachSpotlight(card) {
+    card.classList.add('spotlight-card');
+    if (card.dataset.spotlightBound === '1') return;
+    card.dataset.spotlightBound = '1';
+
+    let rafId = 0;
+    let lastX = 0;
+    let lastY = 0;
+
+    function updateSpot() {
+      rafId = 0;
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--spot-x', `${lastX - rect.left}px`);
+      card.style.setProperty('--spot-y', `${lastY - rect.top}px`);
+    }
+
+    card.addEventListener('pointerenter', e => {
+      if (e.pointerType !== 'mouse') return;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      updateSpot();
+      card.classList.add('is-spotlit');
+    });
+
+    card.addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse') return;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      if (!rafId) rafId = requestAnimationFrame(updateSpot);
+    });
+
+    card.addEventListener('pointerleave', () => {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+      card.classList.remove('is-spotlit');
+    });
+  }
+
+  window.bindSpotlightCards = () => {
+    document.querySelectorAll('.project-card, .skill-card, .social-card').forEach(attachSpotlight);
+  };
+  window.bindSpotlightCards();
+}
+
+initSpotlightCards();
+
+
+/* ─────────────────────────────────────────────────────────────
+   11. SOCIAL LINKS — no JS needed; links are plain <a> elements
 ────────────────────────────────────────────────────────────── */
 // Social media cards use plain anchor tags — no additional JS required.

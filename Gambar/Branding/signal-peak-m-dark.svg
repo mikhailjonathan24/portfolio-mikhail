@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">Mikhail Jonathan logo, dark background (Signal Peak M)</title>
+  <!-- Optically thinned ~4.8% vs light master to counter light-on-dark irradiation -->
+  <path fill="#F1F5F9" d="M21 203 V57 H61 L119 115 V173 L61 115 V203 Z"/>
+  <path fill="#F1F5F9" d="M235 203 V57 H195 L137 115 V173 L195 115 V203 Z"/>
+  <polygon fill="#81c3d7" points="128,55 151,78 128,101 105,78"/>
+</svg>
