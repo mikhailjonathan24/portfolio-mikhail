@@ -1,11 +1,6 @@
-/* =============================================================
-   MJMP Portfolio — Custom CSS
-   Supplements Tailwind CSS with custom animations, components,
-   and utility classes that Tailwind's JIT cannot generate inline.
-   Theme: Ocean Blue — #16425b · #2f6690 · #3a7ca5 · #81c3d7 · #d9dcd6
-   ============================================================= */
+/* Portfolio custom styles (Ocean Blue: #16425b, #2f6690, #3a7ca5, #81c3d7, #d9dcd6) */
 
-/* ---------- CSS Variables (Theme Palette) ---------- */
+/* Theme tokens */
 :root {
   --accent:        #2f6690;   /* blue mid     — primary accent */
   --accent-dark:   #16425b;   /* navy deep    — deep accent / headings */
@@ -33,7 +28,7 @@
   --hover-shadow:  rgba(129, 195, 215, 0.15);
 }
 
-/* ---------- Base ---------- */
+/* Base */
 *, *::before, *::after { box-sizing: border-box; }
 
 html { scroll-behavior: smooth; }
@@ -78,7 +73,7 @@ section[id] {
   }
 }
 
-/* ---------- Editorial data-portfolio hero ---------- */
+/* Hero */
 .hero-section {
   position: relative;
   min-height: 100svh;
@@ -92,6 +87,27 @@ section[id] {
     padding-top: 5.25rem;
   }
 }
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 200;
+  padding: 0.65rem 1rem;
+  border-radius: 0.75rem;
+  background: #16425b;
+  color: #FFFFFF;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-200%);
+  transition: transform 0.15s ease;
+}
+.skip-link:focus-visible {
+  transform: translateY(0);
+  outline: 2px solid #81c3d7;
+  outline-offset: 2px;
+}
+
 .hero-section::before {
   position: absolute;
   z-index: -1;
@@ -100,7 +116,7 @@ section[id] {
   width: 58%;
   height: 78%;
   content: "";
-  background-image: radial-gradient(rgba(47, 102, 144, 0.25) 0.8px, transparent 0.8px);
+  background-image: radial-gradient(rgba(47, 102, 144, 0.14) 0.8px, transparent 0.8px);
   background-size: 17px 17px;
   mask-image: radial-gradient(ellipse at 60% 48%, #000 8%, transparent 76%);
 }
@@ -113,7 +129,7 @@ section[id] {
   aspect-ratio: 1;
   border-radius: 50%;
   content: "";
-  background: radial-gradient(circle, rgba(129, 195, 215, 0.16), rgba(129, 195, 215, 0) 68%);
+  background: radial-gradient(circle, rgba(129, 195, 215, 0.09), rgba(129, 195, 215, 0) 68%);
   pointer-events: none;
 }
 .hero-inner {
@@ -137,15 +153,12 @@ section[id] {
   padding: 2rem 0;
 }
 .hero-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  margin-bottom: 1.5rem;
-  color: #16425b;
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  display: inline-block;
+  margin-bottom: 1.25rem;
+  color: #2f6690;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
 }
 .hero-eyebrow-dot,
 .hero-meta i {
@@ -396,7 +409,7 @@ section[id] {
   line-height: 1.25;
 }
 .orbit-card > span:last-child {
-  color: #71808d;
+  color: #64717d;
   font-size: 0.62rem;
 }
 .orbit-card-one { top: 17%; left: 0; }
@@ -420,7 +433,7 @@ section[id] {
   letter-spacing: 0.04em;
 }
 .orbit-detail-text {
-  color: #71808d;
+  color: #64717d;
   font-size: 0.62rem;
   line-height: 1.5;
 }
@@ -469,7 +482,7 @@ section[id] {
   border-top: 1px solid rgba(22, 66, 91, 0.12);
 }
 .hero-toolstrip-label {
-  color: #71808d;
+  color: #64717d;
   font-size: 0.62rem;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -596,25 +609,87 @@ section[id] {
   .orbit-card.is-active .orbit-card-border rect { stroke-dasharray: 100 0; }
 }
 
-/* ---------- Scrollbar (subtle) ---------- */
+/* Scrollbar */
 ::-webkit-scrollbar { width: 6px; height: 6px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: var(--neutral); border-radius: 99px; }
 .dark ::-webkit-scrollbar-thumb { background: var(--accent-light); }
 
-/* ---------- Section Labels & Titles ---------- */
+/* Section labels and titles */
 .section-label {
   display: inline-block;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
   color: var(--accent);
-  background: var(--badge-bg);
-  border: 1px solid var(--badge-border);
-  padding: 0.2rem 0.85rem;
-  border-radius: 999px;
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.project-card[hidden] {
+  display: none;
+}
+
+/* Projects tool filter bar */
+.project-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.5rem;
+  padding: 0 0.95rem;
+  border-radius: 9999px;
+  border: 1px solid #CBD5E1;
+  background: #FFFFFF;
+  color: #475569;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.filter-chip:hover {
+  border-color: #2f6690;
+  color: #16425b;
+  background: #F0F7FA;
+}
+.filter-chip:focus-visible {
+  outline: 2px solid #2f6690;
+  outline-offset: 2px;
+}
+.filter-chip[aria-pressed="true"] {
+  border-color: #16425b;
+  background: #16425b;
+  color: #FFFFFF;
+}
+.filter-chip-count {
+  font-size: 0.72rem;
+  opacity: 0.78;
+}
+.dark .filter-chip {
+  border-color: #334155;
+  background: #1E293B;
+  color: #CBD5E1;
+}
+.dark .filter-chip:hover {
+  border-color: #81c3d7;
+  color: #81c3d7;
+  background: #243547;
+}
+.dark .filter-chip:focus-visible {
+  outline-color: #81c3d7;
+}
+.dark .filter-chip[aria-pressed="true"] {
+  border-color: #81c3d7;
+  background: #81c3d7;
+  color: #0F172A;
+}
+@media (max-width: 639px) {
+  .filter-chip {
+    min-height: 2.75rem;
+  }
 }
 
 .section-title {
@@ -625,30 +700,7 @@ section[id] {
 }
 .dark .section-title { color: #F1F5F9; }
 
-/* ---------- Stat Cards (About) ---------- */
-.stat-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.25rem;
-  padding: 1.25rem;
-  background: #F8FAFC;
-  border: 1px solid #E2E8F0;
-  border-radius: 1rem;
-  text-align: center;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-.dark .stat-card {
-  background: #1E293B;
-  border-color: #334155;
-}
-.stat-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 24px var(--hover-shadow);
-}
-
-/* ---------- Skill Cards ---------- */
+/* Skill cards */
 .skill-card {
   display: flex;
   flex-direction: column;
@@ -769,7 +821,7 @@ html:not(.motion-ready) .skill-card:hover .skill-logo { transform: scale(1.1); }
   color: var(--accent);
 }
 
-/* ---------- Project Cards ---------- */
+/* Project cards */
 .project-card {
   display: flex;
   flex-direction: column;
@@ -806,13 +858,13 @@ html.motion-ready .project-thumb { transition: none; }
   flex: 1;
   flex-direction: column;
 }
-.project-card > div:last-child > button {
+.project-card > div:last-child > .card-cta {
   align-self: flex-start;
   margin-top: auto;
   padding-top: 0.75rem;
 }
 
-/* ---------- Tag Badges (Project) ---------- */
+/* Tag badges */
 .tag-badge {
   display: inline-block;
   font-size: 0.68rem;
@@ -824,7 +876,7 @@ html.motion-ready .project-thumb { transition: none; }
   border-radius: 999px;
 }
 
-/* ---------- Modal ---------- */
+/* Modal */
 #projectModal { display: none; }
 #projectModal.active {
   display: flex;
@@ -843,12 +895,7 @@ html.motion-ready .project-thumb { transition: none; }
   to   { opacity: 1; transform: translateY(0)    scale(1); }
 }
 
-/* ---------- Form Inputs Focus State ---------- */
-.form-input:focus { border-color: var(--accent-soft); }
-.dark .form-input:focus { border-color: var(--accent-soft); }
-.form-input.error { border-color: #F87171 !important; }
-
-/* ---------- GSAP Word-by-Word Heading Reveal ---------- */
+/* GSAP word-by-word heading reveal */
 .word-mask {
   display: inline-block;
   overflow: hidden;
@@ -860,7 +907,7 @@ html.motion-ready .project-thumb { transition: none; }
   display: inline-block;
 }
 
-/* ---------- Fade-In Scroll Animation ---------- */
+/* Fade-in scroll reveal */
 .fade-in {
   opacity: 0;
   transform: translateY(28px);
@@ -871,7 +918,7 @@ html.motion-ready .project-thumb { transition: none; }
   transform: translateY(0);
 }
 
-/* ---------- Navigation Shell: Mobile Top Brand Bar & Bottom Tab Bar (< 1024px) ---------- */
+/* Mobile top brand bar and bottom tab bar (< 1024px) */
 .site-header {
   position: absolute;
   top: 0;
@@ -982,7 +1029,7 @@ html.motion-ready .project-thumb { transition: none; }
   outline-color: #81c3d7;
 }
 
-/* ---------- Desktop Floating Pill Navbar (>= 1024px) ---------- */
+/* Desktop floating pill navbar (>= 1024px) */
 @media (min-width: 1024px) {
   .site-header {
     position: fixed;
@@ -1108,7 +1155,7 @@ html.motion-ready .project-thumb { transition: none; }
   }
 }
 
-/* ---------- Mobile & Tablet Bottom Tab Bar (< 1024px) ---------- */
+/* Mobile and tablet bottom tab bar (< 1024px) */
 .mobile-bottom-nav {
   position: fixed;
   left: 0;
@@ -1204,7 +1251,7 @@ html.motion-ready .project-thumb { transition: none; }
   background: rgba(129, 195, 215, 0.18);
 }
 
-/* ---------- Mobile & Tablet "More" Bottom Sheet ---------- */
+/* Mobile and tablet More bottom sheet */
 .more-sheet-root {
   position: fixed;
   inset: 0;
@@ -1436,13 +1483,13 @@ html.motion-ready .project-thumb { transition: none; }
   }
 }
 
-/* ---------- Responsive tweaks ---------- */
+/* Small mobile skill card sizing */
 @media (max-width: 480px) {
   .skill-logo { width: 42px; height: 42px; }
   .skill-card  { padding: 1rem 0.6rem 0.9rem; }
 }
 
-/* ---------- Social Media Cards (Contact Section) ---------- */
+/* Social cards */
 .social-card {
   display: flex;
   flex-direction: column;
@@ -1493,7 +1540,7 @@ html:not(.motion-ready) .social-card:hover {
 .social-card:hover .social-label { color: var(--accent-dark); }
 .dark .social-card:hover .social-label { color: #F1F5F9; }
 
-/* ---------- Spotlight Card Effect (desktop fine pointer only) ---------- */
+/* Spotlight card effect (desktop fine pointer only) */
 .spotlight-card {
   position: relative;
   overflow: hidden;
@@ -1563,7 +1610,7 @@ html:not(.motion-ready) .social-card:hover {
   }
 }
 
-/* ---------- Print / PDF ---------- */
+/* Print */
 @media print {
   #navbar,
   #mobileBottomNav,

@@ -1,20 +1,18 @@
-/* =============================================================
-   MJMP Portfolio — script.js
-   Vanilla JavaScript — no frameworks required.
-   Covers:
-     1. Dark / Light mode toggle (persisted in localStorage, desktop + mobile)
-     2. Mobile bottom tab bar + accessible "More" bottom sheet
-     3. Floating pill navbar scroll shadow + sliding active indicator
-     4. Scroll-triggered fade-in animations (IntersectionObserver)
-     5. Project modal pop-up (open / close / keyboard / overlay click)
-     6. Certifications show all & modal preview
-   ============================================================= */
+/* Portfolio interactions (vanilla JS). */
 
 'use strict';
 
-/* ─────────────────────────────────────────────────────────────
-   1. DARK / LIGHT MODE
-────────────────────────────────────────────────────────────── */
+function escapeHtml(value) {
+  return String(value ?? '').replace(/[&<>"']/g, ch => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  }[ch]));
+}
+
+/* Dark / light mode */
 const htmlEl             = document.documentElement;
 const themeToggle        = document.getElementById('themeToggle');
 const iconSun            = document.getElementById('iconSun');
@@ -68,9 +66,7 @@ applyTheme(savedTheme === 'dark' ? 'dark' : 'light');
 themeToggle?.addEventListener('click', toggleTheme);
 mobileThemeToggle?.addEventListener('click', toggleTheme);
 
-/* ─────────────────────────────────────────────────────────────
-   1A. HERO ORBIT — INTERACTIVE ANALYTICS STEPS
-────────────────────────────────────────────────────────────── */
+/* Hero orbit steps */
 const orbitVisual = document.querySelector('.hero-visual');
 const orbitCards = orbitVisual ? [...orbitVisual.querySelectorAll('[data-orbit]')] : [];
 const orbitConnections = orbitVisual ? [...orbitVisual.querySelectorAll('[data-connection]')] : [];
@@ -198,9 +194,7 @@ orbitCards.forEach(card => {
 });
 
 
-/* ─────────────────────────────────────────────────────────────
-   2. MOBILE BOTTOM TAB BAR & "MORE" SHEET
-────────────────────────────────────────────────────────────── */
+/* Mobile bottom tab bar and More sheet */
 const moreNavBtn        = document.getElementById('moreNavBtn');
 const mobileMoreSheet   = document.getElementById('mobileMoreSheet');
 const moreSheetBackdrop = document.getElementById('moreSheetBackdrop');
@@ -284,9 +278,7 @@ desktopMq.addEventListener?.('change', e => {
 });
 
 
-/* ─────────────────────────────────────────────────────────────
-   3. NAVBAR — SCROLL SHADOW + SLIDING PILL + ACTIVE TAB SYNC
-────────────────────────────────────────────────────────────── */
+/* Navbar scroll shadow, sliding pill, and active tab sync */
 const navbar       = document.getElementById('navbar');
 const navIndicator = document.getElementById('navIndicator');
 const navLinks     = [...document.querySelectorAll('.nav-link')];
@@ -385,9 +377,7 @@ document.fonts?.ready?.then(updateNavIndicator);
 highlightNavLink();
 
 
-/* ─────────────────────────────────────────────────────────────
-   4. SCROLL-TRIGGERED FADE-IN ANIMATIONS
-────────────────────────────────────────────────────────────── */
+/* Scroll-triggered fade-in animations */
 const fadeEls = document.querySelectorAll('.fade-in');
 
 if ('IntersectionObserver' in window) {
@@ -409,9 +399,7 @@ if ('IntersectionObserver' in window) {
 }
 
 
-/* ─────────────────────────────────────────────────────────────
-   5. PROJECT MODAL POP-UP
-────────────────────────────────────────────────────────────── */
+/* Project modal pop-up */
 const projectModal   = document.getElementById('projectModal');
 const modalClose     = document.getElementById('modalClose');
 const modalGallery   = document.getElementById('modalGallery');
@@ -444,106 +432,112 @@ const projectCards   = document.querySelectorAll('.project-card');
  */
 const projectData = {
   1: {
-    title: 'Retail Sales & Profit Analysis — Project Gallery',
+    title: 'Retail Sales & Profit Analysis: Project Gallery',
     images: [
-      { src: 'Gambar/Projects Section/Project 1/Retail Sales & Profit Analysis - Project 1/Thumbnail Card/1.png', alt: 'Retail Sales & Profit Analysis — Slide 1' },
-      { src: 'Gambar/Projects Section/Project 1/Retail Sales & Profit Analysis - Project 1/Thumbnail Card/2.png', alt: 'Retail Sales & Profit Analysis — Slide 2' },
-      { src: 'Gambar/Projects Section/Project 1/Retail Sales & Profit Analysis - Project 1/Thumbnail Card/3.png', alt: 'Retail Sales & Profit Analysis — Slide 3' },
-      { src: 'Gambar/Projects Section/Project 1/Retail Sales & Profit Analysis - Project 1/Thumbnail Card/4.png', alt: 'Retail Sales & Profit Analysis — Slide 4' },
-      { src: 'Gambar/Projects Section/Project 1/Retail Sales & Profit Analysis - Project 1/Thumbnail Card/5.png', alt: 'Retail Sales & Profit Analysis — Slide 5' },
-      { src: 'Gambar/Projects Section/Project 1/Retail Sales & Profit Analysis - Project 1/Thumbnail Card/6.png', alt: 'Retail Sales & Profit Analysis — Slide 6' },
-      { src: 'Gambar/Projects Section/Project 1/Retail Sales & Profit Analysis - Project 1/Thumbnail Card/7.png', alt: 'Retail Sales & Profit Analysis — Slide 7' },
-      { src: 'Gambar/Projects Section/Project 1/Retail Sales & Profit Analysis - Project 1/Thumbnail Card/8.png', alt: 'Retail Sales & Profit Analysis — Slide 8' },
+      { src: 'Gambar/Projects Section/Project 1/Retail Sales & Profit Analysis - Project 1/Thumbnail Card/1.png', alt: 'Retail Sales & Profit Analysis, Slide 1' },
+      { src: 'Gambar/Projects Section/Project 1/Retail Sales & Profit Analysis - Project 1/Thumbnail Card/2.png', alt: 'Retail Sales & Profit Analysis, Slide 2' },
+      { src: 'Gambar/Projects Section/Project 1/Retail Sales & Profit Analysis - Project 1/Thumbnail Card/3.png', alt: 'Retail Sales & Profit Analysis, Slide 3' },
+      { src: 'Gambar/Projects Section/Project 1/Retail Sales & Profit Analysis - Project 1/Thumbnail Card/4.png', alt: 'Retail Sales & Profit Analysis, Slide 4' },
+      { src: 'Gambar/Projects Section/Project 1/Retail Sales & Profit Analysis - Project 1/Thumbnail Card/5.png', alt: 'Retail Sales & Profit Analysis, Slide 5' },
+      { src: 'Gambar/Projects Section/Project 1/Retail Sales & Profit Analysis - Project 1/Thumbnail Card/6.png', alt: 'Retail Sales & Profit Analysis, Slide 6' },
+      { src: 'Gambar/Projects Section/Project 1/Retail Sales & Profit Analysis - Project 1/Thumbnail Card/7.png', alt: 'Retail Sales & Profit Analysis, Slide 7' },
+      { src: 'Gambar/Projects Section/Project 1/Retail Sales & Profit Analysis - Project 1/Thumbnail Card/8.png', alt: 'Retail Sales & Profit Analysis, Slide 8' },
     ]
   },
   2: {
-    title: 'E-Commerce Customer Churn Analysis — Project Gallery',
+    title: 'E-Commerce Customer Churn Analysis: Project Gallery',
     images: [
-      { src: 'Gambar/Projects Section/Project 2/E-Commerce Customer Churn Analysis - Project 2/Blue and Grey Modern Data Analyst Presentation.png', alt: 'E-Commerce Customer Churn Analysis — Cover' },
-      { src: 'Gambar/Projects Section/Project 2/E-Commerce Customer Churn Analysis - Project 2/2.png', alt: 'E-Commerce Customer Churn Analysis — Slide 2' },
-      { src: 'Gambar/Projects Section/Project 2/E-Commerce Customer Churn Analysis - Project 2/3.png', alt: 'E-Commerce Customer Churn Analysis — Slide 3' },
-      { src: 'Gambar/Projects Section/Project 2/E-Commerce Customer Churn Analysis - Project 2/4.png', alt: 'E-Commerce Customer Churn Analysis — Slide 4' },
+      { src: 'Gambar/Projects Section/Project 2/E-Commerce Customer Churn Analysis - Project 2/Blue and Grey Modern Data Analyst Presentation.png', alt: 'E-Commerce Customer Churn Analysis, Cover' },
+      { src: 'Gambar/Projects Section/Project 2/E-Commerce Customer Churn Analysis - Project 2/2.png', alt: 'E-Commerce Customer Churn Analysis, Slide 2' },
+      { src: 'Gambar/Projects Section/Project 2/E-Commerce Customer Churn Analysis - Project 2/3.png', alt: 'E-Commerce Customer Churn Analysis, Slide 3' },
+      { src: 'Gambar/Projects Section/Project 2/E-Commerce Customer Churn Analysis - Project 2/4.png', alt: 'E-Commerce Customer Churn Analysis, Slide 4' },
     ]
   },
   3: {
-    title: 'Netflix Movies & TV Shows Content Analysis — Project Gallery',
+    title: 'Netflix Movies & TV Shows Content Analysis: Project Gallery',
     url: 'https://mikhailjonathan24.github.io/netflix-executive-dashboard/',
     images: [
       { src: 'Gambar/Projects Section/Project 3/Netflix Movies & TV Shows Content Analysis/Netflix Executive Dashboard.png', alt: 'Netflix Executive Dashboard' },
     ]
   },
   4: {
-    title: 'Global AI Adoption & Workforce Impact Analysis (2020–2026) — Project Gallery',
+    title: 'Global AI Adoption & Workforce Impact Analysis (2020–2026): Project Gallery',
     images: [
-      { src: 'Gambar/Projects Section/Project 4/Global AI Adoption & Workforce Impact Analysis (2020–2026)/1.png', alt: 'Global AI Adoption — Slide 1' },
-      { src: 'Gambar/Projects Section/Project 4/Global AI Adoption & Workforce Impact Analysis (2020–2026)/2.png', alt: 'Global AI Adoption — Slide 2' },
-      { src: 'Gambar/Projects Section/Project 4/Global AI Adoption & Workforce Impact Analysis (2020–2026)/3.png', alt: 'Global AI Adoption — Slide 3' },
-      { src: 'Gambar/Projects Section/Project 4/Global AI Adoption & Workforce Impact Analysis (2020–2026)/4.png', alt: 'Global AI Adoption — Slide 4' },
-      { src: 'Gambar/Projects Section/Project 4/Global AI Adoption & Workforce Impact Analysis (2020–2026)/5.png', alt: 'Global AI Adoption — Slide 5' },
-      { src: 'Gambar/Projects Section/Project 4/Global AI Adoption & Workforce Impact Analysis (2020–2026)/6.png', alt: 'Global AI Adoption — Slide 6' },
-      { src: 'Gambar/Projects Section/Project 4/Global AI Adoption & Workforce Impact Analysis (2020–2026)/7.png', alt: 'Global AI Adoption — Slide 7' },
-      { src: 'Gambar/Projects Section/Project 4/Global AI Adoption & Workforce Impact Analysis (2020–2026)/8.png', alt: 'Global AI Adoption — Slide 8' },
-      { src: 'Gambar/Projects Section/Project 4/Global AI Adoption & Workforce Impact Analysis (2020–2026)/9.png', alt: 'Global AI Adoption — Slide 9' },
+      { src: 'Gambar/Projects Section/Project 4/Global AI Adoption & Workforce Impact Analysis (2020–2026)/1.png', alt: 'Global AI Adoption, Slide 1' },
+      { src: 'Gambar/Projects Section/Project 4/Global AI Adoption & Workforce Impact Analysis (2020–2026)/2.png', alt: 'Global AI Adoption, Slide 2' },
+      { src: 'Gambar/Projects Section/Project 4/Global AI Adoption & Workforce Impact Analysis (2020–2026)/3.png', alt: 'Global AI Adoption, Slide 3' },
+      { src: 'Gambar/Projects Section/Project 4/Global AI Adoption & Workforce Impact Analysis (2020–2026)/4.png', alt: 'Global AI Adoption, Slide 4' },
+      { src: 'Gambar/Projects Section/Project 4/Global AI Adoption & Workforce Impact Analysis (2020–2026)/5.png', alt: 'Global AI Adoption, Slide 5' },
+      { src: 'Gambar/Projects Section/Project 4/Global AI Adoption & Workforce Impact Analysis (2020–2026)/6.png', alt: 'Global AI Adoption, Slide 6' },
+      { src: 'Gambar/Projects Section/Project 4/Global AI Adoption & Workforce Impact Analysis (2020–2026)/7.png', alt: 'Global AI Adoption, Slide 7' },
+      { src: 'Gambar/Projects Section/Project 4/Global AI Adoption & Workforce Impact Analysis (2020–2026)/8.png', alt: 'Global AI Adoption, Slide 8' },
+      { src: 'Gambar/Projects Section/Project 4/Global AI Adoption & Workforce Impact Analysis (2020–2026)/9.png', alt: 'Global AI Adoption, Slide 9' },
     ]
   },
   5: {
-    title: 'Retail Sales & Customer Intelligence Dashboard — Project Gallery',
+    title: 'Retail Sales & Customer Intelligence Dashboard: Project Gallery',
     url: 'https://datastudio.google.com/reporting/ddc4b016-cc34-4267-8470-75003b88c5e4',
     images: [
       { src: 'Gambar/Projects Section/Project 5/Retail Sales & Customer Intelligence Dashboard/1.png', alt: 'Retail Sales & Customer Intelligence Dashboard' },
     ]
   },
   6: {
-    title: 'Supply Chain & Inventory Analytics — Project Gallery',
+    title: 'Supply Chain & Inventory Analytics: Project Gallery',
     url: 'https://mikhailjonathan24.github.io/supply-chain-analytics/',
     images: [
       { src: 'Gambar/Projects Section/Project 6/Supply Chain & Inventory Analytics/1.png', alt: 'Supply Chain & Inventory Analytics' },
     ]
   },
   7: {
-    title: 'Spotify Audio Trends & Popularity Dashboard — Project Gallery',
+    title: 'Spotify Audio Trends & Popularity Dashboard: Project Gallery',
     url: 'https://mikhailjonathan24.github.io/spotify-data-analysis/',
     images: [
       { src: 'Gambar/Projects Section/Project 7/Spotify Songs Analysis/Spotify Dashboard.png', alt: 'Spotify Songs Analysis Dashboard' },
     ]
   },
   8: {
-    title: 'FMCG Promotional & Sales Performance Analysis — Project Gallery',
+    title: 'FMCG Promotional & Sales Performance Analysis: Project Gallery',
     url: 'https://datastudio.google.com/reporting/0669910b-c4e5-4b9d-ba4d-e76643d5e0d9',
     images: [
       { src: 'Gambar/Projects Section/Project 8/FMCG Promotional & Sales Performance Analysis/Dashboard Penjualan FMCG 2025.png', alt: 'FMCG Promotional & Sales Performance Dashboard for 2025' },
     ]
   },
   9: {
-    title: 'Retail Sales & Target KPI Tracking Dashboard — Project Gallery',
+    title: 'Retail Sales & Target KPI Tracking Dashboard: Project Gallery',
     document: 'Gambar/Projects Section/Project 9/Retail Sales & Target KPI Tracking Dashboard/Retail Sales KPI Dashboard_Mikhail Jonathan.pdf',
     linkLabel: 'Open Project PDF',
     images: []
   },
   10: {
-    title: 'KarirNex Mart Sales & Profitability Performance — Project Gallery',
+    title: 'KarirNex Mart Sales & Profitability Performance: Project Gallery',
     document: 'Gambar/Projects Section/Project 10/KarirNex Mart Sales & Profitability Performance/KarirNex Mart - 2025 Sales Performance.pdf',
     linkLabel: 'Open Project PDF',
     images: []
   }
 };
 
-/** Populate the modal gallery with either project or certification media */
 function populatePreviewModal({ title, subtitle, images = [], document: docPath, url, linkLabel }) {
   modalTitle.textContent = title;
   if (modalSubtitle) {
     modalSubtitle.textContent = subtitle || 'Scroll through the project screenshots and documentation below.';
   }
 
-  const imageMarkup = images
-    .map(img =>
-      `<img src="${img.src}" alt="${img.alt}"
-        class="w-full rounded-xl border border-slate-200 dark:border-slate-600 shadow object-contain bg-slate-50 dark:bg-slate-700/30" />`
-    ).join('');
-  const documentMarkup = docPath
-    ? `<iframe src="${docPath}#toolbar=1&navpanes=0&view=FitH" title="${title}" class="h-[70vh] min-h-[24rem] w-full rounded-xl border border-slate-200 bg-white dark:border-slate-600" loading="lazy"></iframe>`
-    : '';
-  modalGallery.innerHTML = `${imageMarkup}${documentMarkup}`;
+  modalGallery.textContent = '';
+  images.forEach(img => {
+    const el = document.createElement('img');
+    el.src = img.src;
+    el.alt = img.alt;
+    el.className = 'w-full rounded-xl border border-slate-200 dark:border-slate-600 shadow object-contain bg-slate-50 dark:bg-slate-700/30';
+    modalGallery.appendChild(el);
+  });
+  if (docPath) {
+    const frame = document.createElement('iframe');
+    frame.src = `${docPath}#toolbar=1&navpanes=0&view=FitH`;
+    frame.title = title;
+    frame.loading = 'lazy';
+    frame.className = 'h-[70vh] min-h-[24rem] w-full rounded-xl border border-slate-200 bg-white dark:border-slate-600';
+    modalGallery.appendChild(frame);
+  }
 
   const link = url || docPath;
   if (link) {
@@ -570,24 +564,28 @@ function loadModalContent(projectId) {
   });
 }
 
-/** Open the preview modal with a smooth entrance animation */
+let lastFocusedBeforeModal = null;
+
+function getModalFocusable() {
+  return [...projectModal.querySelectorAll('a[href]:not([hidden]), button:not(:disabled), iframe, [tabindex]:not([tabindex="-1"])')]
+    .filter(el => el.offsetParent !== null);
+}
+
 function showPreviewModal() {
+  lastFocusedBeforeModal = document.activeElement;
   projectModal.classList.add('active');
   projectModal.setAttribute('aria-hidden', 'false');
-  document.body.style.overflow = 'hidden'; // prevent background scroll
+  document.body.style.overflow = 'hidden';
   window.lenisInstance?.stop();
-  // Return focus to close button for accessibility
   modalClose.focus();
 }
 
-/** Open the modal for a project card */
 function openModal(projectId) {
   if (!projectData[projectId]) return;
   loadModalContent(projectId);
   showPreviewModal();
 }
 
-/** Close the modal */
 function closeModal() {
   projectModal.classList.remove('active');
   projectModal.setAttribute('aria-hidden', 'true');
@@ -596,12 +594,14 @@ function closeModal() {
     document.body.style.overflow = '';
     window.lenisInstance?.start();
   }
+  if (lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === 'function') {
+    lastFocusedBeforeModal.focus();
+    lastFocusedBeforeModal = null;
+  }
 }
 
-// Open on project card click
 projectCards.forEach(card => {
   card.addEventListener('click', () => openModal(card.dataset.project));
-  // Also support keyboard (Enter / Space) for accessibility
   card.addEventListener('keydown', e => {
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
@@ -610,25 +610,34 @@ projectCards.forEach(card => {
   });
 });
 
-// Close via the X button
 modalClose.addEventListener('click', closeModal);
 
-// Close when clicking the dark overlay (outside the modal box)
 projectModal.addEventListener('click', e => {
   if (e.target === projectModal) closeModal();
 });
 
-// Close with the Escape key
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape' && projectModal.classList.contains('active')) {
+  if (!projectModal.classList.contains('active')) return;
+  if (e.key === 'Escape') {
     closeModal();
+    return;
+  }
+  if (e.key === 'Tab') {
+    const focusables = getModalFocusable();
+    if (!focusables.length) return;
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
   }
 });
 
-
-/* ─────────────────────────────────────────────────────────────
-   6. CERTIFICATIONS — SHOW ALL & MODAL PREVIEW
-────────────────────────────────────────────────────────────── */
+/* Certifications */
 const certificationsData = [
   {
     id: 'karirnex-dv',
@@ -859,14 +868,17 @@ function openCertificationModal(cert) {
 }
 
 function createCertificationCard(cert) {
-  const previewMarkup = cert.fileType === 'image'
-    ? `<div class="overflow-hidden rounded-t-2xl">
-         <img src="${cert.file}" alt="${cert.title}"
+  const safeTitle = escapeHtml(cert.title);
+  const safeIssuer = escapeHtml(cert.issuer);
+  const safeDesc = escapeHtml(cert.description);
+  const previewSrc = cert.fileType === 'image'
+    ? cert.file
+    : `Gambar/Previews/cert-${cert.id}.webp`;
+  const safePreview = escapeHtml(previewSrc);
+
+  const previewMarkup = `<div class="overflow-hidden rounded-t-2xl bg-slate-100 dark:bg-slate-700">
+         <img src="${safePreview}" alt="${safeTitle}" width="760" height="536" loading="lazy"
            class="w-full h-48 object-cover object-top project-thumb" />
-       </div>`
-    : `<div class="overflow-hidden rounded-t-2xl bg-slate-100 dark:bg-slate-700">
-         <iframe src="${cert.file}#toolbar=0&amp;navpanes=0&amp;scrollbar=0&amp;view=FitH" title="${cert.title} preview" loading="lazy"
-           class="h-48 w-full border-0 pointer-events-none" aria-hidden="true"></iframe>
        </div>`;
 
   const card = document.createElement('article');
@@ -879,20 +891,20 @@ function createCertificationCard(cert) {
     ${previewMarkup}
     <div class="p-5 space-y-3">
       <div class="flex items-center gap-2 flex-wrap">
-        <span class="tag-badge">${cert.issuer}</span>
+        <span class="tag-badge">${safeIssuer}</span>
       </div>
       <h3 class="font-bold text-lg text-slate-800 dark:text-white group-hover:text-[#2f6690] dark:group-hover:text-[#81c3d7] transition-colors">
-        ${cert.title}
+        ${safeTitle}
       </h3>
       <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
-        ${cert.description}
+        ${safeDesc}
       </p>
-      <button type="button" class="inline-flex items-center gap-1 text-sm font-semibold text-[#2f6690] dark:text-[#81c3d7] hover:underline mt-1">
+      <span class="card-cta inline-flex items-center gap-1 text-sm font-semibold text-[#2f6690] dark:text-[#81c3d7] group-hover:underline mt-1" aria-hidden="true">
         View Details
         <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
           <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
         </svg>
-      </button>
+      </span>
     </div>
   `;
 
@@ -914,8 +926,15 @@ function renderCertifications() {
     ? certificationsData
     : certificationsData.filter(cert => cert.featured);
 
-  certificationsGrid.innerHTML = '';
-  visibleList.forEach(cert => certificationsGrid.appendChild(createCertificationCard(cert)));
+  certificationsGrid.textContent = '';
+  if (!visibleList.length) {
+    const empty = document.createElement('p');
+    empty.className = 'col-span-full text-center text-sm text-slate-500 dark:text-slate-400 py-8';
+    empty.textContent = 'No certifications added yet.';
+    certificationsGrid.appendChild(empty);
+  } else {
+    visibleList.forEach(cert => certificationsGrid.appendChild(createCertificationCard(cert)));
+  }
 
   if (certToggleWrap) {
     const shouldShowToggle = certificationsData.length > 8;
@@ -954,9 +973,7 @@ if (certificationsGrid) {
 }
 
 
-/* ─────────────────────────────────────────────────────────────
-   7. GSAP + SCROLLTRIGGER — WORD-BY-WORD HEADING REVEAL
-────────────────────────────────────────────────────────────── */
+/* GSAP and ScrollTrigger word-by-word heading reveals */
 function splitHeadingIntoWords(el) {
   if (el.dataset.splitDone === '1') {
     return [...el.querySelectorAll('.word-inner')];
@@ -1067,9 +1084,7 @@ function initHeadingWordReveals() {
 initHeadingWordReveals();
 
 
-/* ─────────────────────────────────────────────────────────────
-   8. MOTION — CARD ENTRANCE & SPRING HOVER / PRESS GESTURES
-────────────────────────────────────────────────────────────── */
+/* Motion card entrance and spring hover / press gestures */
 function initMotionCards() {
   const M = window.Motion;
   if (!M || typeof M.animate !== 'function' || typeof M.inView !== 'function') return;
@@ -1160,9 +1175,7 @@ function initMotionCards() {
 initMotionCards();
 
 
-/* ─────────────────────────────────────────────────────────────
-   9. LENIS — SMOOTH SCROLL (SYNCED WITH GSAP & ANCHOR LINKS)
-────────────────────────────────────────────────────────────── */
+/* Lenis smooth scroll synced with GSAP and anchor links */
 function initLenis() {
   if (typeof window.Lenis !== 'function') return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -1210,9 +1223,90 @@ function initLenis() {
 initLenis();
 
 
-/* ─────────────────────────────────────────────────────────────
-   10. SPOTLIGHT CARD — CURSOR-FOLLOWING SHEEN & BORDER
-────────────────────────────────────────────────────────────── */
+/* Projects tool filter */
+function initProjectFilters() {
+  const filterWrap = document.getElementById('projectFilters');
+  const grid = document.querySelector('.projects-grid');
+  if (!filterWrap || !grid) return;
+
+  const cards = [...grid.querySelectorAll('.project-card')];
+  const toolGroups = [
+    { key: 'all', label: 'All', match: () => true },
+    { key: 'python', label: 'Python', match: tags => tags.includes('python') },
+    { key: 'power-bi', label: 'Power BI', match: tags => tags.includes('power bi') },
+    { key: 'tableau', label: 'Tableau', match: tags => tags.includes('tableau') },
+    { key: 'looker-studio', label: 'Looker Studio', match: tags => tags.includes('looker studio') },
+    { key: 'sheets-excel', label: 'Sheets & Excel', match: tags => tags.includes('sheets') || tags.includes('excel') },
+    { key: 'sql-r', label: 'SQL & R', match: tags => tags.includes('mysql') || tags.includes('bigquery') || tags.includes('r') }
+  ];
+
+  const cardMeta = cards.map(card => ({
+    card,
+    tags: [...card.querySelectorAll('.tag-badge')].map(el => el.textContent.trim().toLowerCase())
+  }));
+
+  const availableGroups = toolGroups.map(group => ({
+    ...group,
+    count: cardMeta.filter(item => group.match(item.tags)).length
+  })).filter(group => group.key === 'all' || group.count > 0);
+
+  let activeKey = 'all';
+
+  function applyFilter(key) {
+    activeKey = key;
+    const group = availableGroups.find(g => g.key === key) || availableGroups[0];
+    let shownIndex = 0;
+
+    cardMeta.forEach(({ card, tags }) => {
+      const visible = group.match(tags);
+      card.hidden = !visible;
+      if (visible) {
+        if (window.Motion && typeof window.Motion.animate === 'function' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          card.dataset.motionRevealed = '1';
+          window.Motion.animate(
+            card,
+            { opacity: [0, 1], y: [14, 0], scale: [0.985, 1] },
+            { duration: 0.36, delay: (shownIndex % 4) * 0.04, ease: [0.22, 1, 0.36, 1] }
+          );
+        } else {
+          card.style.opacity = '1';
+          card.style.transform = '';
+        }
+        shownIndex += 1;
+      }
+    });
+
+    filterWrap.querySelectorAll('.filter-chip').forEach(btn => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.filter === key));
+    });
+
+    if (window.lenisInstance) window.lenisInstance.resize();
+    if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+  }
+
+  availableGroups.forEach(group => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'filter-chip';
+    btn.dataset.filter = group.key;
+    btn.setAttribute('aria-pressed', String(group.key === activeKey));
+
+    const lbl = document.createElement('span');
+    lbl.textContent = group.label;
+    const cnt = document.createElement('span');
+    cnt.className = 'filter-chip-count';
+    cnt.textContent = String(group.count);
+
+    btn.appendChild(lbl);
+    btn.appendChild(cnt);
+    btn.addEventListener('click', () => applyFilter(group.key));
+    filterWrap.appendChild(btn);
+  });
+}
+
+initProjectFilters();
+
+/* Spotlight card cursor-following sheen and border */
 function initSpotlightCards() {
   if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -1266,7 +1360,4 @@ function initSpotlightCards() {
 initSpotlightCards();
 
 
-/* ─────────────────────────────────────────────────────────────
-   11. SOCIAL LINKS — no JS needed; links are plain <a> elements
-────────────────────────────────────────────────────────────── */
-// Social media cards use plain anchor tags — no additional JS required.
+
