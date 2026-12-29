@@ -405,9 +405,11 @@ const modalClose     = document.getElementById('modalClose');
 const modalGallery   = document.getElementById('modalGallery');
 const modalTitle     = document.getElementById('modalTitle');
 const modalSubtitle  = document.getElementById('modalSubtitle');
+const modalCaseStudy = document.getElementById('modalCaseStudy');
 const modalLinkWrap  = document.getElementById('modalLinkWrap');
 const modalLink      = document.getElementById('modalLink');
 const modalLinkText  = document.getElementById('modalLinkText');
+const modalRepoLink  = document.getElementById('modalRepoLink');
 const projectDisplayOrder = [7, 8, 10, 9, 3, 6, 4, 5, 2, 1];
 const projectGrid = document.querySelector('.projects-grid');
 
@@ -433,6 +435,11 @@ const projectCards   = document.querySelectorAll('.project-card');
 const projectData = {
   1: {
     title: 'Retail Sales & Profit Analysis: Project Gallery',
+    caseStudy: {
+      problem: 'Identify which products and store locations drove profit and where margins lagged.',
+      approach: 'Compared product and store-level profitability metrics in Google Sheets.',
+      outcome: 'Delivered recommendations to adjust the product mix and strengthen profit margins.'
+    },
     images: [
       { src: 'Gambar/Projects Section/Project 1/Retail Sales & Profit Analysis - Project 1/Thumbnail Card/1.png', alt: 'Retail Sales & Profit Analysis, Slide 1' },
       { src: 'Gambar/Projects Section/Project 1/Retail Sales & Profit Analysis - Project 1/Thumbnail Card/2.png', alt: 'Retail Sales & Profit Analysis, Slide 2' },
@@ -446,6 +453,11 @@ const projectData = {
   },
   2: {
     title: 'E-Commerce Customer Churn Analysis: Project Gallery',
+    caseStudy: {
+      problem: 'Understand why e-commerce customers stopped buying and which segments churned most.',
+      approach: 'Cleaned data in Excel, queried churn segments in MySQL, and built a Power BI report.',
+      outcome: 'Highlighted key retention drivers and behavioral trends to guide retention actions.'
+    },
     images: [
       { src: 'Gambar/Projects Section/Project 2/E-Commerce Customer Churn Analysis - Project 2/Blue and Grey Modern Data Analyst Presentation.png', alt: 'E-Commerce Customer Churn Analysis, Cover' },
       { src: 'Gambar/Projects Section/Project 2/E-Commerce Customer Churn Analysis - Project 2/2.png', alt: 'E-Commerce Customer Churn Analysis, Slide 2' },
@@ -456,12 +468,23 @@ const projectData = {
   3: {
     title: 'Netflix Movies & TV Shows Content Analysis: Project Gallery',
     url: 'https://mikhailjonathan24.github.io/netflix-executive-dashboard/',
+    repoUrl: 'https://github.com/mikhailjonathan24/netflix-executive-dashboard',
+    caseStudy: {
+      problem: 'Map how Netflix content evolved across genres, release years, and regions.',
+      approach: 'Processed catalog data with Python in VS Code and published an interactive web dashboard.',
+      outcome: 'Presented release-year, genre, and regional distribution patterns in one view.'
+    },
     images: [
       { src: 'Gambar/Projects Section/Project 3/Netflix Movies & TV Shows Content Analysis/Netflix Executive Dashboard.png', alt: 'Netflix Executive Dashboard' },
     ]
   },
   4: {
-    title: 'Global AI Adoption & Workforce Impact Analysis (2020–2026): Project Gallery',
+    title: 'Global AI Adoption & Workforce Impact Analysis (2020 to 2026): Project Gallery',
+    caseStudy: {
+      problem: 'Assess how global AI adoption related to workforce shifts between 2020 and 2026.',
+      approach: 'Queried datasets in BigQuery, analyzed trends in R and RStudio, and visualized in Tableau.',
+      outcome: 'Surfaced industry shifts, job displacement patterns, and productivity trends by region.'
+    },
     images: [
       { src: 'Gambar/Projects Section/Project 4/Global AI Adoption & Workforce Impact Analysis (2020–2026)/1.png', alt: 'Global AI Adoption, Slide 1' },
       { src: 'Gambar/Projects Section/Project 4/Global AI Adoption & Workforce Impact Analysis (2020–2026)/2.png', alt: 'Global AI Adoption, Slide 2' },
@@ -477,6 +500,11 @@ const projectData = {
   5: {
     title: 'Retail Sales & Customer Intelligence Dashboard: Project Gallery',
     url: 'https://datastudio.google.com/reporting/ddc4b016-cc34-4267-8470-75003b88c5e4',
+    caseStudy: {
+      problem: 'Track multi-category retail revenue and understand buyer age demographics.',
+      approach: 'Prepared transaction data in Google Sheets and connected it to Looker Studio.',
+      outcome: 'Unified 454K+ total revenue, sales volume, age-group splits, and monthly trends.'
+    },
     images: [
       { src: 'Gambar/Projects Section/Project 5/Retail Sales & Customer Intelligence Dashboard/1.png', alt: 'Retail Sales & Customer Intelligence Dashboard' },
     ]
@@ -484,6 +512,12 @@ const projectData = {
   6: {
     title: 'Supply Chain & Inventory Analytics: Project Gallery',
     url: 'https://mikhailjonathan24.github.io/supply-chain-analytics/',
+    repoUrl: 'https://github.com/mikhailjonathan24/supply-chain-analytics',
+    caseStudy: {
+      problem: 'Give decision-makers visibility into stockout risk and logistics cost drivers.',
+      approach: 'Built Python ETL scripts and a single-screen dashboard with Tailwind and Chart.js.',
+      outcome: 'Enabled real-time filtering across proxy metrics, stockouts, and logistics costs.'
+    },
     images: [
       { src: 'Gambar/Projects Section/Project 6/Supply Chain & Inventory Analytics/1.png', alt: 'Supply Chain & Inventory Analytics' },
     ]
@@ -491,6 +525,12 @@ const projectData = {
   7: {
     title: 'Spotify Audio Trends & Popularity Dashboard: Project Gallery',
     url: 'https://mikhailjonathan24.github.io/spotify-data-analysis/',
+    repoUrl: 'https://github.com/mikhailjonathan24/spotify-data-analysis',
+    caseStudy: {
+      problem: 'Explore how audio features and track popularity shifted across decades.',
+      approach: 'Cleaned 580,000+ Spotify track records in Python into structured JSON models.',
+      outcome: 'Delivered an interactive dashboard covering decade trends and metric correlations.'
+    },
     images: [
       { src: 'Gambar/Projects Section/Project 7/Spotify Songs Analysis/Spotify Dashboard.png', alt: 'Spotify Songs Analysis Dashboard' },
     ]
@@ -498,6 +538,11 @@ const projectData = {
   8: {
     title: 'FMCG Promotional & Sales Performance Analysis: Project Gallery',
     url: 'https://datastudio.google.com/reporting/0669910b-c4e5-4b9d-ba4d-e76643d5e0d9',
+    caseStudy: {
+      problem: 'Evaluate whether a flat 15% discount lifted order volume and Average Order Value.',
+      approach: 'Analyzed 20,000+ FMCG orders in Looker Studio across status, city, and shipping fees.',
+      outcome: 'Recommended shifting from a flat 15% discount to a tiered discount model.'
+    },
     images: [
       { src: 'Gambar/Projects Section/Project 8/FMCG Promotional & Sales Performance Analysis/Dashboard Penjualan FMCG 2025.png', alt: 'FMCG Promotional & Sales Performance Dashboard for 2025' },
     ]
@@ -506,20 +551,57 @@ const projectData = {
     title: 'Retail Sales & Target KPI Tracking Dashboard: Project Gallery',
     document: 'Gambar/Projects Section/Project 9/Retail Sales & Target KPI Tracking Dashboard/Retail Sales KPI Dashboard_Mikhail Jonathan.pdf',
     linkLabel: 'Open Project PDF',
+    caseStudy: {
+      problem: 'Track monthly retail sales against revenue targets across channels and categories.',
+      approach: 'Built an executive Power BI report with channel, category, and month slicers.',
+      outcome: 'Monitored Achievement %, transaction success rates, ratings, and product contributions.'
+    },
     images: []
   },
   10: {
     title: 'KarirNex Mart Sales & Profitability Performance: Project Gallery',
     document: 'Gambar/Projects Section/Project 10/KarirNex Mart Sales & Profitability Performance/KarirNex Mart - 2025 Sales Performance.pdf',
     linkLabel: 'Open Project PDF',
+    caseStudy: {
+      problem: 'Identify high-margin products alongside regional sales performance.',
+      approach: 'Built an interactive Tableau dashboard tracking Revenue, Profit, and Profit Ratio.',
+      outcome: 'Mapped Revenue vs. Profit Ratio quadrants across products, cities, and monthly trends.'
+    },
     images: []
   }
 };
 
-function populatePreviewModal({ title, subtitle, images = [], document: docPath, url, linkLabel }) {
+function populatePreviewModal({ title, subtitle, caseStudy, images = [], document: docPath, url, repoUrl, linkLabel }) {
   modalTitle.textContent = title;
   if (modalSubtitle) {
     modalSubtitle.textContent = subtitle || 'Scroll through the project screenshots and documentation below.';
+  }
+
+  if (modalCaseStudy) {
+    modalCaseStudy.textContent = '';
+    if (caseStudy) {
+      const items = [
+        ['Problem', caseStudy.problem],
+        ['Approach', caseStudy.approach],
+        ['Findings', caseStudy.outcome]
+      ].filter(([, text]) => Boolean(text));
+      items.forEach(([label, text]) => {
+        const block = document.createElement('div');
+        block.className = 'modal-case-item';
+        const heading = document.createElement('span');
+        heading.className = 'modal-case-label';
+        heading.textContent = label;
+        const body = document.createElement('p');
+        body.className = 'modal-case-text';
+        body.textContent = text;
+        block.appendChild(heading);
+        block.appendChild(body);
+        modalCaseStudy.appendChild(block);
+      });
+      modalCaseStudy.classList.remove('hidden');
+    } else {
+      modalCaseStudy.classList.add('hidden');
+    }
   }
 
   modalGallery.textContent = '';
@@ -542,11 +624,24 @@ function populatePreviewModal({ title, subtitle, images = [], document: docPath,
   const link = url || docPath;
   if (link) {
     modalLink.href = link;
+    modalLink.hidden = false;
+    modalLink.classList.remove('hidden');
     modalLinkText.textContent = linkLabel || 'Open Live Dashboard';
-    modalLinkWrap.classList.remove('hidden');
   } else {
-    modalLinkWrap.classList.add('hidden');
+    modalLink.hidden = true;
+    modalLink.classList.add('hidden');
   }
+  if (modalRepoLink) {
+    if (repoUrl) {
+      modalRepoLink.href = repoUrl;
+      modalRepoLink.hidden = false;
+      modalRepoLink.classList.remove('hidden');
+    } else {
+      modalRepoLink.hidden = true;
+      modalRepoLink.classList.add('hidden');
+    }
+  }
+  modalLinkWrap.classList.toggle('hidden', !link && !repoUrl);
 }
 
 /** Populate the modal gallery for the given project id */
@@ -556,10 +651,12 @@ function loadModalContent(projectId) {
 
   populatePreviewModal({
     title: data.title,
-    subtitle: 'Scroll through the project screenshots and documentation below.',
+    subtitle: data.caseStudy ? 'Case study summary, screenshots, and project links.' : 'Scroll through the project screenshots and documentation below.',
+    caseStudy: data.caseStudy,
     images: data.images,
     document: data.document,
     url: data.url,
+    repoUrl: data.repoUrl,
     linkLabel: data.linkLabel
   });
 }

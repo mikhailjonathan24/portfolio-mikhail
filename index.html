@@ -48,6 +48,15 @@
 
   <!-- Custom CSS -->
   <link rel="stylesheet" href="style.css" />
+
+  <!-- Apply saved theme before first paint to prevent light flash -->
+  <script>
+    try {
+      if (localStorage.getItem('theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    } catch (e) {}
+  </script>
 </head>
 
 <body class="bg-[#F5F7FA] text-[#334155] dark:bg-[#0B1720] dark:text-[#CBD5E1] font-sans transition-colors duration-300">
@@ -445,12 +454,12 @@
               </span>
             </div>
             <ul class="mt-1 space-y-2 text-sm text-[#475569] dark:text-[#A4B2BD]">
-              <li class="flex gap-2"><span class="text-slate-400 dark:text-slate-500 mt-0.5 shrink-0">▸</span>Oversee and supply equipment and logistics needed to run seminars and competitions for 450 participants.</li>
-              <li class="flex gap-2"><span class="text-slate-400 dark:text-slate-500 mt-0.5 shrink-0">▸</span>Coordinate with transportation and accommodation vendors to arrange lodging and travel schedules for speakers, judges, and invited guests.</li>
-              <li class="flex gap-2"><span class="text-slate-400 dark:text-slate-500 mt-0.5 shrink-0">▸</span>Manage inventory tracking and distribution of event equipment, ensuring all tools, sound systems, and props are available and fully functional on-site.</li>
-              <li class="flex gap-2"><span class="text-slate-400 dark:text-slate-500 mt-0.5 shrink-0">▸</span>Handle transportation logistics for event committees, guest speakers, and VIPs to ensure smooth mobility and timely arrival throughout the event.</li>
-              <li class="flex gap-2"><span class="text-slate-400 dark:text-slate-500 mt-0.5 shrink-0">▸</span>Collaborate cross-functionally with other divisions to align logistics support with the overall event rundown and timeline requirements.</li>
-              <li class="flex gap-2"><span class="text-slate-400 dark:text-slate-500 mt-0.5 shrink-0">▸</span>Conduct pre-event vendor negotiations and post-event inventory audits to ensure efficient resource allocation and budget adherence.</li>
+              <li class="flex gap-2"><span class="text-slate-400 dark:text-slate-500 mt-0.5 shrink-0">▸</span>Oversaw and supplied equipment and logistics needed to run seminars and competitions for 450 participants.</li>
+              <li class="flex gap-2"><span class="text-slate-400 dark:text-slate-500 mt-0.5 shrink-0">▸</span>Coordinated with transportation and accommodation vendors to arrange lodging and travel schedules for speakers, judges, and invited guests.</li>
+              <li class="flex gap-2"><span class="text-slate-400 dark:text-slate-500 mt-0.5 shrink-0">▸</span>Managed inventory tracking and distribution of event equipment, ensuring all tools, sound systems, and props were available and fully functional on-site.</li>
+              <li class="flex gap-2"><span class="text-slate-400 dark:text-slate-500 mt-0.5 shrink-0">▸</span>Handled transportation logistics for event committees, guest speakers, and VIPs to ensure smooth mobility and timely arrival throughout the event.</li>
+              <li class="flex gap-2"><span class="text-slate-400 dark:text-slate-500 mt-0.5 shrink-0">▸</span>Collaborated cross-functionally with other divisions to align logistics support with the overall event rundown and timeline requirements.</li>
+              <li class="flex gap-2"><span class="text-slate-400 dark:text-slate-500 mt-0.5 shrink-0">▸</span>Conducted pre-event vendor negotiations and post-event inventory audits to ensure efficient resource allocation and budget adherence.</li>
             </ul>
           </div>
         </div>
@@ -515,7 +524,7 @@
               Retail Sales &amp; Profit Analysis
             </h3>
             <p class="text-sm text-[#475569] dark:text-[#A4B2BD] leading-relaxed">
-              Analyzed retail profitability by comparing product and store-location margins, identifying key profit drivers and opportunities to improve performance. Findings informed practical recommendations for optimizing the product mix and strengthening overall profit margins.
+              Compared product and store-location margins to identify profit drivers and recommend a stronger product mix.
             </p>
             <span class="card-cta inline-flex items-center gap-1 text-sm font-semibold text-[#16425b] dark:text-[#CBD5E1] group-hover:text-[#2f6690] dark:group-hover:text-[#81c3d7] group-hover:underline mt-1" aria-hidden="true">
               View Details
@@ -542,7 +551,7 @@
               E-Commerce Customer Churn Analysis
             </h3>
             <p class="text-sm text-[#475569] dark:text-[#A4B2BD] leading-relaxed">
-              Analyzed customer churn patterns in an e-commerce dataset, identifying key retention drivers and behavioral trends to support data-driven business decisions.
+              Examined e-commerce churn patterns using Excel, MySQL, and Power BI to highlight key retention drivers.
             </p>
             <span class="card-cta inline-flex items-center gap-1 text-sm font-semibold text-[#16425b] dark:text-[#CBD5E1] group-hover:text-[#2f6690] dark:group-hover:text-[#81c3d7] group-hover:underline mt-1" aria-hidden="true">
               View Details
@@ -568,7 +577,7 @@
               Netflix Movies &amp; TV Shows Content Analysis
             </h3>
             <p class="text-sm text-[#475569] dark:text-[#A4B2BD] leading-relaxed">
-              Explored Netflix's content library to uncover trends in genres, release years, and regional distribution through an interactive executive dashboard.
+              Explored genre, release-year, and regional patterns in Netflix's catalog in an interactive dashboard.
             </p>
             <span class="card-cta inline-flex items-center gap-1 text-sm font-semibold text-[#16425b] dark:text-[#CBD5E1] group-hover:text-[#2f6690] dark:group-hover:text-[#81c3d7] group-hover:underline mt-1" aria-hidden="true">
               View Details
@@ -596,7 +605,7 @@
               Global AI Adoption &amp; Workforce Impact Analysis
             </h3>
             <p class="text-sm text-[#475569] dark:text-[#A4B2BD] leading-relaxed">
-              Analyzed global AI adoption trends and workforce impact from 2020 to 2026, uncovering industry shifts, job displacement patterns, and productivity insights across regions.
+              Tracked global AI adoption and workforce shifts (2020 to 2026) across industries and regions.
             </p>
             <span class="card-cta inline-flex items-center gap-1 text-sm font-semibold text-[#16425b] dark:text-[#CBD5E1] group-hover:text-[#2f6690] dark:group-hover:text-[#81c3d7] group-hover:underline mt-1" aria-hidden="true">
               View Details
@@ -622,7 +631,7 @@
               Retail Sales &amp; Customer Intelligence Dashboard
             </h3>
             <p class="text-sm text-[#475569] dark:text-[#A4B2BD] leading-relaxed">
-              An interactive business intelligence dashboard built to analyze multi-category retail transactions, tracking total revenue (454K+), sales volume, customer demographics by age groups, and monthly revenue trends to support data-driven retail decisions.
+              Tracked multi-category retail sales (454K+ revenue), age-group demographics, and monthly trends.
             </p>
             <span class="card-cta inline-flex items-center gap-1 text-sm font-semibold text-[#16425b] dark:text-[#CBD5E1] group-hover:text-[#2f6690] dark:group-hover:text-[#81c3d7] group-hover:underline mt-1" aria-hidden="true">
               View Details
@@ -648,7 +657,7 @@
               Supply Chain &amp; Inventory Analytics
             </h3>
             <p class="text-sm text-[#475569] dark:text-[#A4B2BD] leading-relaxed">
-              Processed raw transactional data using Python ETL pipelines to build a professional, single-screen executive supply chain dashboard. Features multi-metric proxy calculations, stockout analysis, logistics cost distribution, and fully interactive real-time filtering via Tailwind and Chart.js.
+              Built a Python ETL pipeline and interactive dashboard for stockout risk and logistics cost tracking.
             </p>
             <span class="card-cta inline-flex items-center gap-1 text-sm font-semibold text-[#16425b] dark:text-[#CBD5E1] group-hover:text-[#2f6690] dark:group-hover:text-[#81c3d7] group-hover:underline mt-1" aria-hidden="true">
               View Details
@@ -674,7 +683,7 @@
               Spotify Audio Trends &amp; Popularity Dashboard
             </h3>
             <p class="text-sm text-[#475569] dark:text-[#A4B2BD] leading-relaxed">
-              Cleaned and preprocessed over 580,000 Spotify track records using Python scripts into structured JSON models. Built an interactive executive dashboard visualizing long-term audio feature trends, decade popularity patterns, and multi-metric correlations.
+              Processed 580,000+ Spotify tracks in Python to visualize audio features and decade popularity trends.
             </p>
             <span class="card-cta inline-flex items-center gap-1 text-sm font-semibold text-[#16425b] dark:text-[#CBD5E1] group-hover:text-[#2f6690] dark:group-hover:text-[#81c3d7] group-hover:underline mt-1" aria-hidden="true">
               View Details
@@ -699,7 +708,7 @@
               FMCG Promotional &amp; Sales Performance Analysis
             </h3>
             <p class="text-sm text-[#475569] dark:text-[#A4B2BD] leading-relaxed">
-              Built a dashboard analyzing over 20,000 FMCG transaction records. Evaluated the effectiveness of a flat 15% discount campaign on order volume and Average Order Value (AOV), formulating recommendations to shift toward a tiered discount model. Reviewed order status distributions (Success, Failed, Return, Pending), regional sales performance across cities, and the financial impact of shipping fees.
+              Analyzed 20,000+ FMCG orders to evaluate a flat 15% discount campaign and recommend tiered pricing.
             </p>
             <span class="card-cta inline-flex items-center gap-1 text-sm font-semibold text-[#16425b] dark:text-[#CBD5E1] group-hover:text-[#2f6690] dark:group-hover:text-[#81c3d7] group-hover:underline mt-1" aria-hidden="true">
               View Details
@@ -724,7 +733,7 @@
               Retail Sales &amp; Target KPI Tracking Dashboard
             </h3>
             <p class="text-sm text-[#475569] dark:text-[#A4B2BD] leading-relaxed">
-              Developed an executive Power BI dashboard to track overall sales performance against monthly revenue targets (Achievement %). Built interactive slicers for channel, product category, and monthly filtering, while analyzing transaction success rates, average customer ratings, and product-level revenue contributions.
+              Monitored monthly revenue target achievement (%), success rates, ratings, and channel performance.
             </p>
             <span class="card-cta inline-flex items-center gap-1 text-sm font-semibold text-[#16425b] dark:text-[#CBD5E1] group-hover:text-[#2f6690] dark:group-hover:text-[#81c3d7] group-hover:underline mt-1" aria-hidden="true">
               View Details
@@ -749,7 +758,7 @@
               KarirNex Mart Sales &amp; Profitability Performance
             </h3>
             <p class="text-sm text-[#475569] dark:text-[#A4B2BD] leading-relaxed">
-              Designed an interactive Tableau executive dashboard to monitor core business metrics including Revenue, Profit, and Profit Ratio. Implemented a product-level quadrant analysis (Revenue vs. Profit Ratio) to identify high-margin product opportunities alongside regional city performance and monthly trend tracking.
+              Mapped Revenue vs. Profit Ratio quadrants across products, cities, and monthly sales trends.
             </p>
             <span class="card-cta inline-flex items-center gap-1 text-sm font-semibold text-[#16425b] dark:text-[#CBD5E1] group-hover:text-[#2f6690] dark:group-hover:text-[#81c3d7] group-hover:underline mt-1" aria-hidden="true">
               View Details
@@ -918,17 +927,28 @@
       </div>
 
       <!-- Social Media Grid -->
-      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-5">
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-5">
 
         <!-- LinkedIn -->
         <a href="https://www.linkedin.com/in/mikhailjonathan" target="_blank" rel="noopener noreferrer"
           class="social-card group" aria-label="LinkedIn">
           <div class="social-icon-wrap bg-[#EEF4FF] dark:bg-[#182C3C] group-hover:bg-[#0A66C2] transition-colors duration-300">
-            <svg class="w-8 h-8 text-[#0A66C2] group-hover:text-white transition-colors duration-300" viewBox="0 0 24 24" fill="currentColor">
+            <svg class="w-8 h-8 text-[#0A66C2] group-hover:text-white transition-colors duration-300" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
             </svg>
           </div>
           <span class="social-label">LinkedIn</span>
+        </a>
+
+        <!-- GitHub -->
+        <a href="https://github.com/mikhailjonathan24" target="_blank" rel="noopener noreferrer"
+          class="social-card group" aria-label="GitHub">
+          <div class="social-icon-wrap bg-[#EBF1F5] dark:bg-[#182C3C] group-hover:bg-[#16425b] transition-colors duration-300">
+            <svg class="w-8 h-8 text-[#16425b] dark:text-[#F1F5F9] group-hover:text-white transition-colors duration-300" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+            </svg>
+          </div>
+          <span class="social-label">GitHub</span>
         </a>
 
         <!-- Gmail -->
@@ -994,15 +1014,24 @@
         <h2 id="modalTitle" class="text-2xl font-bold text-[#16425b] dark:text-[#F1F5F9] pr-8">Project Detail Gallery</h2>
         <p id="modalSubtitle" class="text-sm text-[#475569] dark:text-[#A4B2BD]">Scroll through the project screenshots and documentation below.</p>
 
+        <div id="modalCaseStudy" class="hidden modal-case-study" aria-label="Project case study summary"></div>
+
         <div id="modalGallery" class="space-y-4"></div>
 
-        <div id="modalLinkWrap" class="hidden pt-2">
+        <div id="modalLinkWrap" class="hidden pt-2 flex flex-wrap items-center gap-3">
           <a id="modalLink" href="#" target="_blank" rel="noopener noreferrer"
             class="inline-flex items-center gap-2 px-5 py-2.5 bg-[#F59E0B] hover:bg-[#D97706] text-[#0B1720] dark:bg-[#F59E0B] dark:hover:bg-[#FBBF24] dark:text-[#0B1720] text-sm font-semibold rounded-xl transition-colors shadow">
             <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M14 3h7m0 0v7m0-7L10 14M5 5H3a2 2 0 00-2 2v12a2 2 0 002 2h12a2 2 0 002-2v-2"/>
             </svg>
             <span id="modalLinkText">Open Live Dashboard</span>
+          </a>
+          <a id="modalRepoLink" href="#" target="_blank" rel="noopener noreferrer" hidden
+            class="hidden inline-flex items-center gap-2 px-5 py-2.5 border border-[#D8E2EA] dark:border-[#2A4357] bg-white dark:bg-[#182C3C] hover:border-[#2f6690] dark:hover:border-[#81c3d7] text-[#16425b] dark:text-[#F1F5F9] text-sm font-semibold rounded-xl transition-colors">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+            </svg>
+            <span>View Source Code</span>
           </a>
         </div>
       </div>
