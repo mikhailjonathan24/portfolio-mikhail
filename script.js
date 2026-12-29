@@ -527,7 +527,7 @@ function populatePreviewModal({ title, subtitle, images = [], document: docPath,
     const el = document.createElement('img');
     el.src = img.src;
     el.alt = img.alt;
-    el.className = 'w-full rounded-xl border border-slate-200 dark:border-slate-600 shadow object-contain bg-slate-50 dark:bg-slate-700/30';
+    el.className = 'w-full rounded-xl border border-[#D8E2EA] dark:border-[#2A4357] shadow object-contain bg-[#F5F7FA] dark:bg-[#182C3C]/50';
     modalGallery.appendChild(el);
   });
   if (docPath) {
@@ -535,7 +535,7 @@ function populatePreviewModal({ title, subtitle, images = [], document: docPath,
     frame.src = `${docPath}#toolbar=1&navpanes=0&view=FitH`;
     frame.title = title;
     frame.loading = 'lazy';
-    frame.className = 'h-[70vh] min-h-[24rem] w-full rounded-xl border border-slate-200 bg-white dark:border-slate-600';
+    frame.className = 'h-[70vh] min-h-[24rem] w-full rounded-xl border border-[#D8E2EA] bg-white dark:border-[#2A4357]';
     modalGallery.appendChild(frame);
   }
 
@@ -876,7 +876,7 @@ function createCertificationCard(cert) {
     : `Gambar/Previews/cert-${cert.id}.webp`;
   const safePreview = escapeHtml(previewSrc);
 
-  const previewMarkup = `<div class="overflow-hidden rounded-t-2xl bg-slate-100 dark:bg-slate-700">
+  const previewMarkup = `<div class="overflow-hidden rounded-t-2xl bg-[#EBF1F5] dark:bg-[#182C3C]">
          <img src="${safePreview}" alt="${safeTitle}" width="760" height="536" loading="lazy"
            class="w-full h-48 object-cover object-top project-thumb" />
        </div>`;
@@ -893,13 +893,13 @@ function createCertificationCard(cert) {
       <div class="flex items-center gap-2 flex-wrap">
         <span class="tag-badge">${safeIssuer}</span>
       </div>
-      <h3 class="font-bold text-lg text-slate-800 dark:text-white group-hover:text-[#2f6690] dark:group-hover:text-[#81c3d7] transition-colors">
+      <h3 class="font-bold text-lg text-[#16425b] dark:text-[#F1F5F9] group-hover:text-[#2f6690] dark:group-hover:text-[#81c3d7] transition-colors">
         ${safeTitle}
       </h3>
-      <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+      <p class="text-sm text-[#475569] dark:text-[#A4B2BD] leading-relaxed">
         ${safeDesc}
       </p>
-      <span class="card-cta inline-flex items-center gap-1 text-sm font-semibold text-[#2f6690] dark:text-[#81c3d7] group-hover:underline mt-1" aria-hidden="true">
+      <span class="card-cta inline-flex items-center gap-1 text-sm font-semibold text-[#16425b] dark:text-[#CBD5E1] group-hover:text-[#2f6690] dark:group-hover:text-[#81c3d7] group-hover:underline mt-1" aria-hidden="true">
         View Details
         <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
           <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
@@ -929,7 +929,7 @@ function renderCertifications() {
   certificationsGrid.textContent = '';
   if (!visibleList.length) {
     const empty = document.createElement('p');
-    empty.className = 'col-span-full text-center text-sm text-slate-500 dark:text-slate-400 py-8';
+    empty.className = 'col-span-full text-center text-sm text-[#475569] dark:text-[#A4B2BD] py-8';
     empty.textContent = 'No certifications added yet.';
     certificationsGrid.appendChild(empty);
   } else {
