@@ -2,7 +2,7 @@
 
 Static personal portfolio showcasing Data Analyst, Business Intelligence, and Business Analyst projects, certifications, and technical skills.
 
-Live site: https://mikhailjonathan24.github.io/portfolio-mikhail/
+Live site: https://mikhailjonathan.my.id/
 
 ## Tech Stack
 - HTML5, CSS3, vanilla JavaScript
